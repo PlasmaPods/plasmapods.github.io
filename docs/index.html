@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlasmaPods | AirPods controls for KDE Plasma 6</title>
+  <meta name="description" content="Check AirPods battery levels, change noise control modes and adjust volume from your KDE Plasma 6 panel. Try the interactive demo and check model compatibility.">
+  <meta name="theme-color" content="#04152d">
+  <link rel="canonical" href="https://plasmapods.github.io/">
+  <meta property="og:title" content="PlasmaPods | AirPods controls for KDE Plasma 6">
+  <meta property="og:description" content="Try the widget in your browser and see which controls are available for your AirPods.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://plasmapods.github.io/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Lucenx9/PlasmaPods/c553e6c3784699f4b115c76782e2af10484f866a/docs/branding/social-preview.png">
+  <meta property="og:image:alt" content="PlasmaPods, AirPods for KDE Plasma 6">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/twilight.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="widget.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 16A2.8 2.8 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3h8A2.8 2.8 0 0 1 16 4.5"/>
+    </symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" width="40" height="40" alt="">Plasma<span>Pods</span></a>
+    <nav aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="github button" href="https://github.com/Lucenx9/PlasmaPods">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+        <path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08a4.49 4.49 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.14v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+      </svg>
+      GitHub
+      <svg aria-hidden="true"><use href="#external"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <section id="overview">
+      <div class="wrap hero">
+        <div class="intro">
+          <h1>Your AirPods,<br>on KDE Plasma.</h1>
+          <p>Check battery levels, switch noise control modes and adjust volume right from your Plasma panel.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              Install PlasmaPods
+            </a>
+            <a class="button watch" href="assets/widget.mp4">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5Z"/></svg>
+              Watch demo
+            </a>
+          </div>
+          <p class="requirements">
+            <a href="https://github.com/Lucenx9/PlasmaPods/releases">Public beta</a>
+            <span>Linux x86-64</span><span>Plasma 6.3+</span>
+          </p>
+        </div>
+
+        <!-- [html-validate-disable-next wcag/h32 -- The preview resets locally and never submits device settings.] -->
+        <form id="demo" aria-label="Interactive widget demo" autocomplete="off">
+          <div class="device">
+            <div>
+              <h2>AirPods Pro 2</h2>
+              <p>Interactive demo</p>
+            </div>
+            <button type="reset" aria-label="Reset demo" title="Reset demo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7.1M3 4v7h7"/></svg>
+            </button>
+          </div>
+
+          <ul class="batteries" aria-label="Simulated battery levels">
+            <li>
+              <div class="ring" style="--level:86%"><img src="assets/bud.svg" alt=""></div>
+              <strong>86%</strong> Left
+            </li>
+            <li>
+              <div class="ring" style="--level:92%"><img class="right" src="assets/bud.svg" alt=""></div>
+              <strong>92%</strong> Right
+            </li>
+            <li>
+              <div class="ring" style="--level:64%"><img src="assets/case.svg" alt=""></div>
+              <strong>64%<svg viewBox="0 0 24 24" role="img" aria-label="Charging"><path d="M14 2 4.5 14h6L10 22l9.5-12h-6Z"/></svg></strong> Case
+            </li>
+          </ul>
+
+          <fieldset>
+            <legend>Noise control</legend>
+            <div class="modes">
+              <label>
+                <input type="radio" name="mode" value="off">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
+                Off
+              </label>
+              <label>
+                <input type="radio" name="mode" value="transparency">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a9 9 0 0 0 0 12m4-10a6 6 0 0 0 0 8m14-10a9 9 0 0 1 0 12m-4-10a6 6 0 0 1 0 8M12 9v6"/></svg>
+                Transparency
+              </label>
+              <label>
+                <input type="radio" name="mode" value="adaptive" checked>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg>
+                Adaptive
+              </label>
+              <label>
+                <input type="radio" name="mode" value="anc" aria-label="ANC, active noise cancellation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6m4-9v12m4-9v6m4-6v6m4-9v12m4-9v6M3 21 21 3"/></svg>
+                ANC
+              </label>
+            </div>
+            <div class="strength">
+              <span>Less noise</span>
+              <input aria-label="Ambient noise in Adaptive mode" type="range" value="58">
+              <span>More noise</span>
+            </div>
+            <p class="explanation" data-mode="off">Noise control is off.</p>
+            <p class="explanation" data-mode="transparency">Hear the sounds around you.</p>
+            <p class="explanation" data-mode="anc">Reduce background noise.</p>
+          </fieldset>
+
+          <label class="row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 18H9l-5 3v-4a5 5 0 0 1-2-4V9a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5M8 10v2m4-4v6m4-4v2"/></svg>
+            Conversation Awareness
+            <input type="checkbox" role="switch" checked>
+          </label>
+          <label class="row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 16 0c0 5-5 5-6 9a4 4 0 0 1-8-1m2-8a4 4 0 1 1 8 0c0 2-3 3-3 5M8 10c4-1 4 4 1 4"/></svg>
+            Auto Pause
+            <input type="checkbox" role="switch" checked>
+          </label>
+          <div class="row volume">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h3l5-5v16l-5-5H3ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+            <input type="range" id="volume" aria-label="Demo volume" value="62">
+            <output for="volume" hidden>62%</output>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="compatibility" class="wrap split">
+      <div>
+        <h2>Model compatibility</h2>
+        <p>The demo simulates AirPods Pro 2. All models are experimental. Controls vary by firmware, and no model has passed the full hardware checklist yet.</p>
+        <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/compatibility.md">See model numbers and test results <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="models">
+        <details>
+          <summary><img src="assets/bud.svg" width="38" height="46" alt="">AirPods Pro</summary>
+          <p>The Pro 1 profile offers noise cancellation and Transparency. Pro 2 and 3 add Adaptive Audio, Personalized Volume and Conversation Awareness.</p>
+        </details>
+        <details>
+          <summary><img src="assets/open.svg" width="38" height="46" alt="">AirPods</summary>
+          <p>AirPods 1, 2, 3 and standard AirPods 4 have battery and volume controls. AirPods 4 with ANC and both AirPods 5 variants also have noise control, including Adaptive Audio.</p>
+        </details>
+        <details>
+          <summary><img src="assets/max.svg" width="38" height="46" alt="">AirPods Max</summary>
+          <p>Both generations use a single battery gauge and have noise cancellation and Transparency controls. Max 2 adds Adaptive Audio.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="install" class="wrap split">
+      <div>
+        <h2>Install PlasmaPods</h2>
+        <p>For Linux x86-64 with KDE Plasma 6.3 or later. You need curl and Python 3 for the installer. It installs the widget and service for your user and enables daily updates.</p>
+        <a href="https://github.com/Lucenx9/PlasmaPods#requirements">Check system requirements <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="instructions">
+        <p>Review the <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/scripts/get">installer</a>, then run this in a terminal without <code>sudo</code>.</p>
+        <div class="command">
+          <pre><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>Lucenx9/<wbr>PlasmaPods/<wbr>main/<wbr>scripts/get | bash</code></pre>
+          <button type="button" aria-label="Copy install command" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <p>Pair your AirPods in Plasma and close other apps using the AirPods control channel. Add <strong>PlasmaPods</strong> in <strong>System Tray Settings</strong> or <strong>Add Widgets</strong>.</p>
+        <details id="local-demo">
+          <summary>Try it on Plasma without installing</summary>
+          <p>Install the <a href="https://github.com/Lucenx9/PlasmaPods#requirements">build requirements</a>, including <code>plasmawindowed</code>. Run these commands in a Plasma session.</p>
+          <div class="command">
+            <pre><code>git clone --depth 1 https://github.com/<wbr>Lucenx9/<wbr>PlasmaPods.git
+cd PlasmaPods
+./scripts/demo</code></pre>
+            <button type="button" aria-label="Copy demo commands" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <p>The demo uses simulated AirPods on a private D-Bus session. It leaves Bluetooth and system volume alone and discards changes when you close it.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="assets/logo.svg" width="32" height="32" alt="">Plasma<span>Pods</span></a>
+      <p>AirPods is a trademark of Apple Inc. PlasmaPods is independent of Apple and KDE.</p>
+    </div>
+    <nav aria-label="Project">
+      <a href="https://github.com/Lucenx9/PlasmaPods/releases">Releases</a>
+      <a href="https://github.com/Lucenx9/PlasmaPods/issues/new?template=hardware.yml">Report a test</a>
+      <a href="https://github.com/PlasmaPods/plasmapods.github.io">Site source</a>
+    </nav>
+  </footer>
+
+  <dialog aria-labelledby="video-title">
+    <div>
+      <h2 id="video-title">PlasmaPods demo</h2>
+      <form method="dialog">
+        <button type="submit" aria-label="Close demo" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </form>
+    </div>
+    <video src="assets/widget.mp4" preload="none" controls muted playsinline aria-label="PlasmaPods panel recording" aria-describedby="transcript"></video>
+    <p role="alert"></p>
+    <p id="transcript">A simulated pair of AirPods Pro 2 switches between Adaptive, ANC and Transparency. The user then lowers the volume.</p>
+  </dialog>
+  <div role="status"></div>
+</body>
+</html>
