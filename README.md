@@ -12,7 +12,7 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 - Set volume to zero, switch off Auto Pause, then reset. Confirm Adaptive, both switches and 62% volume return.
 - Play the silent recording, then close it with Escape. Check focus returns to Watch demo.
 - Expand each device family. Compare the descriptions with the [compatibility table](https://github.com/Lucenx9/PlasmaPods/blob/main/docs/compatibility.md).
-- Compare both copied commands with the [upstream instructions](https://github.com/Lucenx9/PlasmaPods#readme). Paste into a text editor. If the browser denies clipboard access, the site should select the text for manual copying.
+- Compare the copied commands with the [installer](https://github.com/Lucenx9/PlasmaPods#readme) and [local demo](https://github.com/Lucenx9/PlasmaPods/blob/main/CONTRIBUTING.md#run-the-widget-locally) instructions. Paste into a text editor. If the browser denies clipboard access, the site should select the text for manual copying.
 - Check that [robots.txt](https://plasmapods.github.io/robots.txt) points to the [sitemap](https://plasmapods.github.io/sitemap.xml). List each public page once using its canonical HTTPS URL. The demo, compatibility and install sections all share the home page.
 
 ## Credits

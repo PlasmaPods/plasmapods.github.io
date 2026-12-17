@@ -186,7 +186,7 @@
     <section id="install" class="wrap split">
       <div>
         <h2>Install PlasmaPods</h2>
-        <p>For Linux x86-64 with KDE Plasma 6.3 or later. You need curl and Python 3 for the installer. It installs the widget and service for your user and enables daily updates.</p>
+        <p>For Linux x86-64 with KDE Plasma 6.3 or later. You need <code>curl</code> and Python 3. Signed releases also need <code>gpgv</code> or <code>sqv</code>.</p>
         <a href="https://github.com/Lucenx9/PlasmaPods#requirements">Check system requirements <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="instructions">
@@ -195,7 +195,15 @@
           <pre><code>curl -fsSL https://<wbr>raw.githubusercontent.com/<wbr>Lucenx9/<wbr>PlasmaPods/<wbr>main/<wbr>scripts/get | bash</code></pre>
           <button type="button" aria-label="Copy install command" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
         </div>
+        <p>Beta 4 installs for your account with daily updates. If a newer release offers <code>[Y/n]</code>, press <strong>Enter</strong> to use your package manager with <code>sudo</code> or <strong>n</strong> to keep daily updates for your account.</p>
+        <p>On Fedora, check the <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/packaging.md#verify-the-signing-key">key fingerprint</a> and type <strong>y</strong> at DNF’s confirmation prompts.</p>
         <p>Pair your AirPods in Plasma and close other apps using the AirPods control channel. Add <strong>PlasmaPods</strong> in <strong>System Tray Settings</strong> or <strong>Add Widgets</strong>.</p>
+        <details id="updates">
+          <summary>How do updates work?</summary>
+          <p><strong>Your account.</strong> A systemd timer checks daily and installs available updates. Existing per-user installations keep this method. On versions with <strong>About and updates</strong>, you can also check and install updates from the widget.</p>
+          <p><strong>System package.</strong> The installer adds a signed repository for APT on Debian and Ubuntu, DNF on Fedora or Pacman on supported Arch systems. Automatic installation depends on your system settings.</p>
+          <p>On Arch, Pacman trusts the signing key system-wide. Full upgrades with <code>pacman</code>, <code>paru</code> or <code>yay</code> include PlasmaPods. See the <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/packaging.md">update commands and signing key</a>.</p>
+        </details>
         <details id="local-demo">
           <summary>Try it on Plasma without installing</summary>
           <p>Install the <a href="https://github.com/Lucenx9/PlasmaPods#requirements">build requirements</a>, including <code>plasmawindowed</code>. Run these commands in a Plasma session.</p>
