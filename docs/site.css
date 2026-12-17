@@ -159,6 +159,8 @@ details[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem 
 details p:last-child { padding-bottom: 1.6rem }
 .models p { padding-left: calc(38px + 1.3rem) }
 .instructions details { margin-top: 1.75rem; border-top: 1px solid var(--edge) }
+.instructions p + p { margin-top: 1rem }
+.instructions details + details { margin-top: 0; border-top: 0 }
 .instructions summary { font-size: 1rem }
 .command {
   display: flex;
