@@ -197,10 +197,11 @@
         </div>
         <p>If the installer asks <code>[Y/n]</code>, press <strong>Enter</strong> to use your package manager with <code>sudo</code> or <strong>n</strong> for daily updates in your account.</p>
         <p>On Fedora, check the <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/packaging.md#verify-the-signing-key">key fingerprint</a> and type <strong>y</strong> at DNF’s confirmation prompts.</p>
-        <p>Prefer to install from Plasma? <a href="https://github.com/Lucenx9/PlasmaPods#install-from-plasma">Get the standalone widget</a> and open it to install the service without a terminal.</p>
+        <p>Prefer to install without a terminal? <a href="https://store.kde.org/p/2384657/">Get PlasmaPods on the KDE Store</a>, add the widget to your panel and open it to <a href="https://github.com/Lucenx9/PlasmaPods#install-from-plasma">set up the service</a>.</p>
         <p>Pair your AirPods in Plasma and close other apps using the AirPods control channel. Add <strong>PlasmaPods</strong> in <strong>System Tray Settings</strong> or <strong>Add Widgets</strong>.</p>
         <details id="updates">
           <summary>How do updates work?</summary>
+          <p><strong>KDE Store.</strong> Update the widget through the Store. The service updates separately using the method you chose during setup.</p>
           <p><strong>Your account.</strong> A systemd timer checks daily and installs available updates. Existing per-user installations keep this method. Open <strong>About and updates</strong> in the widget to check now.</p>
           <p><strong>System package.</strong> The installer adds a signed repository for APT on Debian and Ubuntu, DNF on Fedora or Pacman on supported Arch systems. Automatic installation depends on your system settings.</p>
           <p>On Arch, Pacman trusts the signing key system-wide. Full upgrades with <code>pacman</code>, <code>paru</code> or <code>yay</code> include PlasmaPods. See the <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/packaging.md">update commands and signing key</a>.</p>
