@@ -7,18 +7,18 @@ related_targets: ["docs/site.css","docs/widget.css","docs/site.js"]
 
 # Home
 
-Mode: Persuade. An English introduction for people who use KDE Plasma. Show what they can test before installing.
+Mode: Persuade. Help AirPods owners see what the KDE widget does and choose an installation method.
 
 ## Direction contract
 
-THESIS: Put the simulated AirPods Pro 2 panel in the visitor's hands while they read about the widget.
+THESIS: Make the two battery readings part of the introduction. Put the installation choices within reach before the full widget demo.
 
-OWN-WORLD: Carry the Coppia logo, mint battery arcs, blue selected controls and original earbud artwork into a dark translucent Plasma popup over a twilight alpine desktop.
+OWN-WORLD: White earbuds float over a blue dot-matrix audio signal. The dark desktop surface, luminous controls and compact readings carry into the demo.
 
-STORY: Change listening modes to reveal the Adaptive slider, test volume, check the device family and choose the installer or the isolated demo.
+STORY: Read the two levels, choose Terminal or KDE Store, try the controls and check the limits for each model.
 
-FIRST VIEWPORT: A large two-line left headline above an install action and demo recording. A working life-size widget on the right, with three gauges, switches and volume. Keep the fjord visible between them. Stack on mobile.
+FIRST VIEWPORT: Two earbuds flank a large centered headline, a short description and the install and demo actions. The command follows immediately. On phones the earbuds share a single strip above the title.
 
-FORM: Desktop at twilight with an interactive widget to the right, candidate 3, seed:ff9a910ad692db2a.
+FORM: Stereo signal display, candidate 4, seed:0a48aef5e57f6f77. Change installation method in place. Keep the desktop demo independent of real audio.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
