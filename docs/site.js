@@ -51,6 +51,7 @@ overview.addEventListener('pointermove', event => {
   signals.forEach((signal, index) => {
     // Measure the fixed frame. The right signal is rotated half a turn.
     const box = frames[index];
+    if (!box.width || !box.height) return resetSignal(signal);
     const x = (index ? box.right - event.clientX : event.clientX - box.left) / box.width;
     const y = (index ? box.bottom - event.clientY : event.clientY - box.top) / box.height;
     // The SVG fades out at 83% of its width, before the headline.
@@ -63,6 +64,8 @@ overview.addEventListener('pointermove', event => {
 overview.addEventListener('pointerleave', resetSignals);
 overview.addEventListener('pointercancel', resetSignals);
 window.addEventListener('blur', resetSignals);
+window.addEventListener('scroll', resetSignals, { passive: true });
+window.addEventListener('resize', resetSignals);
 followMouse.addEventListener('change', () => {
   if (!followMouse.matches) resetSignals();
 });
