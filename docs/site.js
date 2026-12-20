@@ -15,7 +15,8 @@ theme.hidden = false;
 dark.addEventListener('change', showTheme);
 window.addEventListener('storage', event => {
   if (event.key !== 'theme' && event.key !== null) return;
-  scheme.content = event.newValue || 'light dark';
+  const saved = event.newValue;
+  scheme.content = saved === 'dark' || saved === 'light' ? saved : 'light dark';
   showTheme();
 });
 theme.addEventListener('click', () => {

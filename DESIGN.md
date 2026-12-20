@@ -142,7 +142,7 @@ The desktop widget sets the scale for controls. Labels, readings and switches si
 
 ## Colors
 
-Follow the system theme. A manual choice overrides it across tabs until the visitor chooses the system color again. Each light token with a `-dark` counterpart changes with the scheme. The selected tint and inactive switch stay constant.
+Follow the system theme. A manual choice overrides it across tabs until the visitor chooses the system color again. Each light token with a `-dark` counterpart changes with the scheme. The selected tint and inactive switch stay constant. Use the on-action color for the thumb of a checked switch.
 
 - **Signal blue** marks links, focus and selected controls. Use the separate action and on-action pair for the filled button.
 - **Battery green** marks charge, simulated status and the successful copy check.

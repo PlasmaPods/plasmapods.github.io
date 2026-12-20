@@ -15,7 +15,7 @@
   align-items: center;
 }
 .device { justify-content: space-between }
-.device h2 { font-size: 1.35rem; letter-spacing: -.025em }
+.device h3 { font-size: 1.35rem; letter-spacing: -.025em }
 .device p {
   display: flex;
   align-items: center;
@@ -109,7 +109,7 @@ label.row { cursor: pointer }
   box-shadow: 0 1px 3px #00000042;
 }
 [role="switch"]:checked { background: var(--accent) }
-[role="switch"]:checked::after { transform: translateX(18px) }
+[role="switch"]:checked::after { background: var(--on-action); transform: translateX(18px) }
 .volume { margin-top: .4rem; border-top: 1px solid var(--edge); padding-top: .5rem }
 output { min-width: 4ch; text-align: right }
 input[type="range"] {
@@ -137,5 +137,12 @@ input[type="range"] {
 @media (forced-colors: active) {
   [role="switch"] { appearance: auto; width: 24px; height: 24px }
   [role="switch"]::after { display: none }
-  .modes label:has(:checked) { outline: 2px solid Highlight; outline-offset: -3px }
+  .modes label:has(:checked)::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
+  }
 }

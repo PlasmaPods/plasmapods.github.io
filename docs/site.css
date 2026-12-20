@@ -58,7 +58,7 @@
 }
 
 * { box-sizing: border-box }
-body, h1, h2, p, pre { margin: 0 }
+body, h1, h2, h3, p, pre { margin: 0 }
 ::selection { color: var(--on-action); background: var(--action) }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
 [hidden] { display: none }
@@ -87,7 +87,7 @@ svg {
 }
 svg:not([fill]) { fill: none; stroke: currentColor }
 .symbols { position: absolute; width: 0; height: 0 }
-h1, h2 { font-weight: 750; line-height: 1.1; text-wrap: balance; letter-spacing: -.04em }
+h1, h2, h3 { font-weight: 750; line-height: 1.1; text-wrap: balance; letter-spacing: -.04em }
 p { text-wrap: pretty; color: var(--muted) }
 .wrap { width: min(88%, 69rem); margin-inline: auto }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -296,7 +296,7 @@ details p:last-child { padding-bottom: 1.5rem }
 .models p { padding-left: calc(38px + 1.15rem) }
 .instructions p + p { margin-top: 1rem }
 .instructions summary { font-size: 1.05rem }
-.instructions .command { margin-block: 1rem; padding: .75rem; background: var(--panel); border-radius: .75rem }
+.instructions .command { margin-block: 1rem; padding: .75rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .75rem }
 .instructions .command::before { display: none }
 footer { justify-content: space-between; gap: 2rem; padding-block: 2.7rem 3.5rem; border-top: 1px solid var(--edge) }
 footer .brand { font-size: 1.15rem }
@@ -339,6 +339,10 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .button, button { transition: transform var(--ease), background-color var(--ease) }
   :is(.button, button):active:not(:focus-visible) { transform: scale(.96) }
   .theme svg, .command button svg { transition: scale var(--ease), opacity var(--ease), filter var(--ease) }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel transitions that started before the preference changed. */
+  *, *::before, *::after { transition: none }
 }
 @media (min-width: 108rem) {
   .stereo { mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent) }

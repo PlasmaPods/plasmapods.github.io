@@ -8,9 +8,12 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 
 ## Check a change
 
+- Navigate by headings. Confirm that **Install PlasmaPods** follows the page title and **AirPods Pro 2** sits under **Try the widget**.
 - Select **Install PlasmaPods**. Use the arrow keys to switch between **Terminal** and **KDE Store**. Check both methods with JavaScript disabled.
 - Switch between the light and dark themes. Reload the page. Select the system theme again. Change your system preference and check that the site follows it.
+- Enable reduced motion during a theme change. Check that the transition stops immediately and the next toggle has no animation.
 - Test on a phone-sized viewport and a desktop. Tab through the controls and use the arrow keys to change the listening mode and volume. Only Adaptive should show the ambient noise slider.
+- Check the switch thumb against its track in both themes. Aim for at least 3:1 contrast in both states. In forced colors, check that the selected mode and keyboard focus have separate indicators.
 - Set volume to zero, switch off Auto Pause, then reset. Confirm Adaptive, both switches and 62% volume return.
 - Play the silent recording, then close it with Escape. Check focus returns to Watch demo.
 - Expand each device family. Compare the descriptions with the [compatibility table](https://github.com/Lucenx9/PlasmaPods/blob/main/docs/compatibility.md).
