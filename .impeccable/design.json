@@ -360,7 +360,7 @@
       {
         "name": "ease",
         "value": "160ms cubic-bezier(.2, 0, 0, 1)",
-        "purpose": "Apply to button presses, theme and copy icons, and switch movement unless motion is reduced."
+        "purpose": "Apply to button presses, theme and copy icons, switch movement and mouse hover on the waveform unless motion is reduced."
       },
       {
         "name": "press",

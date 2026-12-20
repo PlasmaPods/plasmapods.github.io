@@ -172,6 +172,7 @@ Round panels more than buttons. Reserve capsules for compact readings and switch
 
 ## Components
 
+- **Waveform.** When a mouse approaches an earbud, tilt and tint the dotted wave on that side. Use the same 160ms easing as the controls. Keep the earbuds and readings fixed. Leave both waves still for touch, keyboard and reduced motion.
 - **Navigation and actions.** Keep text links visible on phones. Pair the filled install action with a bordered demo link. Icon buttons have a 44px minimum target and an accessible name.
 - **Installer.** Native radios switch instructions in place. Underline the active method. Copy only the command, show a green check for two seconds and announce the result. If copying fails, select the text for manual copying.
 - **Widget.** Label the readings as simulated. Pair each gauge with a percentage and device name. Mark the selected mode with a blue inset stroke and heavier type. Show the ambient noise slider only in Adaptive mode.
