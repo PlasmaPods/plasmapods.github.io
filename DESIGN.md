@@ -1,190 +1,186 @@
 ---
 name: PlasmaPods
-description: AirPods controls on a KDE Plasma desktop at twilight.
+description: AirPods controls for KDE Plasma, with a stereo signal and paired battery readings.
 colors:
-  mint: "#61ecc9"
-  mint-hover: "#93ffe3"
-  on-mint: "#052838"
-  sky: "#56beff"
-  charge: "#51e4a4"
-  night: "#061423"
-  ink: "#f7fbff"
-  mist: "#c1d1e4"
-  edge: "rgb(191 219 255 / 20%)"
-  panel: "#132339"
-  glass: "rgb(16 29 47 / 86%)"
-  track: "rgb(218 233 255 / 21%)"
-  secondary: "rgb(5 19 40 / 44%)"
-  hover: "#304763"
-  mode: "rgb(230 243 255 / 8%)"
+  accent: "#0668b3"
+  accent-dark: "#70c4ff"
+  action: "#0768b2"
+  action-dark: "#87ceff"
+  on-action: "#ffffff"
+  on-action-dark: "#051e30"
   selected: "rgb(67 180 255 / 20%)"
+  green: "#108457"
+  green-dark: "#63dea7"
+  ground: "#f8fafc"
+  ground-dark: "#0a0c10"
+  ink: "#101926"
+  ink-dark: "#f7f9fc"
+  muted: "#49586c"
+  muted-dark: "#aab3c2"
+  panel: "#ffffff"
+  panel-dark: "#12161d"
+  hover: "#e9f1fb"
+  hover-dark: "#1d242e"
+  edge: "#d3dae4"
+  edge-dark: "#2b323d"
   switch-off: "#69798a"
-  switch-on: "#37acef"
-  command: "#10273a"
-  code: "#ecf8ff"
 typography:
   display:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "clamp(3.2rem, 5.45vw, 5.15rem)"
-    fontWeight: 750
-    lineHeight: 1.06
-    letterSpacing: "-.03em"
+    fontSize: "clamp(3.3rem, 6.35vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 1.035
+    letterSpacing: "-.04em"
   headline:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.2vw, 2.9rem)"
+    fontSize: "clamp(2.1rem, 3.45vw, 3rem)"
     fontWeight: 750
     lineHeight: 1.1
-    letterSpacing: "-.03em"
-  title:
-    fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "1.35rem"
-    fontWeight: 750
-    lineHeight: 1.1
-    letterSpacing: "-.025em"
+    letterSpacing: "-.04em"
   body:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 500
+    lineHeight: 1.6
+  button:
+    fontFamily: "Manrope, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 730
     lineHeight: 1.6
   label:
     fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: ".95rem"
     fontWeight: 600
     lineHeight: 1.6
-  code:
-    fontFamily: monospace
-    fontSize: ".93rem"
+  command:
+    fontFamily: "monospace"
+    fontSize: ".89rem"
     fontWeight: 500
-    lineHeight: 1.6
+    lineHeight: 1.55
 rounded:
-  mode: ".6rem"
-  icon: ".65rem"
-  command: ".85rem"
-  action: ".9rem"
+  control: ".6rem"
+  action: ".7rem"
   panel: "1rem"
+  reading: "2em"
 spacing:
-  compact: ".5rem"
-  row: ".8rem"
-  column: "2rem"
+  xs: ".5rem"
+  sm: ".8rem"
+  md: "1rem"
+  lg: "1.5rem"
+  xl: "2rem"
 components:
-  install:
-    backgroundColor: "{colors.mint}"
-    textColor: "{colors.on-mint}"
+  button-primary:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.on-action}"
+    typography: "{typography.button}"
     rounded: "{rounded.action}"
-    padding: "0 1.4rem"
-  install-hover:
-    backgroundColor: "{colors.mint-hover}"
-  watch:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.action}"
-    padding: "0 1.4rem"
-  watch-hover:
-    backgroundColor: "{colors.hover}"
-  icon-button:
-    rounded: "{rounded.icon}"
-  navigation:
-    textColor: "{colors.ink}"
-  navigation-hover:
-    textColor: "{colors.mint}"
-  widget:
+    padding: "0 1.35rem"
+  button-primary-dark:
+    backgroundColor: "{colors.action-dark}"
+    textColor: "{colors.on-action-dark}"
+  button-secondary:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.action}"
+    padding: "0 1.35rem"
+  button-secondary-dark:
+    backgroundColor: "{colors.panel-dark}"
+    textColor: "{colors.ink-dark}"
+  button-secondary-hover:
+    backgroundColor: "{colors.hover}"
+  button-secondary-dark-hover:
+    backgroundColor: "{colors.hover-dark}"
+  button-icon:
+    size: "44px"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.control}"
+  navigation:
+    textColor: "{colors.muted}"
+  reading:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.reading}"
+    padding: ".38em .85em"
+  installer:
+    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.panel}"
+    padding: "0 1.5rem"
+  widget:
+    backgroundColor: "{colors.panel}"
     rounded: "{rounded.panel}"
     padding: "1.4rem 1.45rem .85rem"
-  widget-translucent:
-    backgroundColor: "{colors.glass}"
-  mode:
-    backgroundColor: "{colors.mode}"
-    rounded: "{rounded.mode}"
+  noise-mode:
+    backgroundColor: "{colors.hover}"
+    rounded: "{rounded.control}"
     padding: "0 .3em"
-  mode-selected:
+  noise-mode-selected:
     backgroundColor: "{colors.selected}"
   switch:
     backgroundColor: "{colors.switch-off}"
-    rounded: "{rounded.panel}"
-    padding: "3px"
     width: "42px"
+    padding: "3px"
   switch-checked:
-    backgroundColor: "{colors.switch-on}"
-  volume:
-    height: "44px"
-    width: "100%"
-  command:
-    backgroundColor: "{colors.command}"
-    textColor: "{colors.code}"
-    typography: "{typography.code}"
-    rounded: "{rounded.command}"
-    padding: ".7rem"
+    backgroundColor: "{colors.accent}"
 ---
 
-# PlasmaPods
+# Design System: PlasmaPods
 
 ## Overview
 
-**A KDE desktop at twilight**
+**Creative North Star: "Stereo signal display"**
 
-The PlasmaPods widget sits over a mountain lake. The dark sky leaves room for the headline, and the aurora runs through the gap between the text and the controls.
+White earbuds sit over a dotted blue waveform. Each ear has its own battery reading. The dots fade before they reach the type, leaving room for a bold, centered headline.
 
-The widget packs readings and controls into a small space. Below the wallpaper, wider columns give model descriptions and installation steps room to breathe.
+The desktop widget sets the scale for controls. Labels, readings and switches sit close together inside a panel. Around it, generous space separates short explanations.
 
-- The Coppia mark pairs white earbuds with a blue-to-green arc.
-- The same device illustrations appear in the gauges and the model list.
-- Thin lines separate groups of related controls.
+**Key Characteristics:**
+
+- Paired earbuds with compact left and right readings
+- Blue controls and green status indicators
+- Quiet surfaces with fine dividing lines
 
 ## Colors
 
-### Primary
+Follow the system theme. A manual choice overrides it across tabs until the visitor chooses the system color again. Each light token with a `-dark` counterpart changes with the scheme. The selected tint and inactive switch stay constant.
 
-Mint marks the install action, links in the instructions, keyboard focus and the second half of the wordmark. Use dark text on a solid mint background.
+- **Signal blue** marks links, focus and selected controls. Use the separate action and on-action pair for the filled button.
+- **Battery green** marks charge, simulated status and the successful copy check.
+- **Cool neutrals** separate the page ground, solid panels and edges. Use ink for headings and values, muted text for descriptions.
 
-### Secondary
-
-Sky blue outlines the selected mode and colors both sliders. A deeper blue fills switches when they are on.
-
-### Tertiary
-
-Green traces each battery level against a dim track. It also marks the charging symbol and the dot beside the demo label.
-
-### Neutral
-
-Use ink for headings and values, mist for supporting text and night behind the instructions. Use translucent edges between rows.
-
-**The selection rule.** Pair the blue outline with a heavier label so the selected mode stays clear when the colors are hard to distinguish.
+**The status rule.** Pair color with a number, a label or a change in shape.
 
 ## Typography
 
-Use Manrope across the page and monospace for commands. Set the two largest headings tightly. Give the introduction a short measure (25em) and the instructions a slightly larger body size (1.06rem). Use tabular numerals for readings.
+Use the local variable Manrope for headings, copy and controls. Balance the tightly spaced headings. Give body text a looser rhythm and keep introductory copy within 28em on desktop. Set commands in monospace and allow long paths to wrap.
+
+**The readings rule.** Use tabular figures for battery and volume values so the digits line up as numbers change.
 
 ## Layout
 
-Center the page at 84% width with a maximum of 74rem. Leave 2rem between the introduction and the widget. Below the wallpaper, split each section into two columns in a 2 to 3 ratio with an 8% gap.
+Center content within 69rem and the installer within 57rem. Give the header more room (82rem). Divide explanatory sections into two columns with a 10% gap, narrowing to 5% at 66rem.
 
-- At 72rem and below, widen the page to 90%.
-- At 58rem and below, center the introduction above the widget and stack the remaining sections. Keep their text left aligned.
-- At 44rem and below, move the navigation below the wordmark and GitHub link.
-- At 27rem and below, reduce widget padding. At 23rem and below, stack the main actions.
+At 52rem and below, move the paired earbuds above the title, put navigation on its own row and stack sections within 38rem. At 36rem tighten the actions and installer. At 27rem reduce widget padding while keeping the four modes together.
 
 ## Elevation & Depth
 
-A fine inset edge and a soft shadow separate the widget from the wallpaper. Use the opaque panel by default. Apply a translucent fill and blur (32px) only when the browser supports the effect and the visitor allows transparency. Keep the sections below the wallpaper flat.
+Use a thin edge (1px) to separate panels from the ground. Soft shadows belong to the earbuds and switch thumb. A dark scrim isolates the video dialog.
 
 ## Shapes
 
-The widget and video dialog share rounded corners. Use smaller curves for buttons and mode selectors. Circular battery gauges frame the illustrations, leaving a gap between each device and its arc.
+Round panels more than buttons. Reserve capsules for compact readings and switches. Use circular gauges for charge and round caps on line icons.
 
 ## Components
 
-- **Navigation.** Keep links on one line with a minimum height of 44px. Highlight links in mint on hover.
-- **Actions.** Pair a solid install button with an outlined video link. Use a mint outline for keyboard focus. Only animate presses and switches when the visitor allows motion.
-- **Batteries.** Place three gauges in equal columns. Put the percentage and device label below each illustration.
-- **Noise control.** Keep the four modes in one row. Show the ambient noise slider for Adaptive and a short explanation in the same space for other modes.
-- **Settings.** Align switches to the right of their labels. Leave room for four characters beside the volume slider.
-- **Instructions.** Expand model details in place. Wrap long commands inside a dark block with the copy button at the top right.
+- **Navigation and actions.** Keep text links visible on phones. Pair the filled install action with a bordered demo link. Icon buttons have a 44px minimum target and an accessible name.
+- **Installer.** Native radios switch instructions in place. Underline the active method. Copy only the command, show a green check for two seconds and announce the result. If copying fails, select the text for manual copying.
+- **Widget.** Label the readings as simulated. Pair each gauge with a percentage and device name. Mark the selected mode with a blue inset stroke and heavier type. Show the ambient noise slider only in Adaptive mode.
+- **Details and video.** A chevron turns when a native disclosure opens. Keep playback controls, a text description and a close button in the video dialog.
+- **Feedback.** Use a 3px focus outline with a 4px gap. Radio labels use a tighter 2px outline with a 1px gap. Limit hover effects to fine pointers. Skip transitions and press scaling when visitors request reduced motion.
 
 ## Do's and Don'ts
 
-- **Do** keep the demo label visible beside the device information.
-- **Do** show keyboard focus even when a mode is already selected.
-- **Don't** use a battery arc without a percentage and device label.
-- **Don't** rely on blur to make the controls legible.
+- **Do** keep the skip link, visible keyboard focus and status announcements.
+- **Do** use system highlights for selected radios and native switches in forced colors.
+- **Don't** use the waveform behind body text or commands.
+- **Don't** imply that the demo changes real audio or reads connected headphones.

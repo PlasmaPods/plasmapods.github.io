@@ -1,4 +1,35 @@
-const demo = document.querySelector('#demo');
+const theme = document.querySelector('.theme');
+const scheme = document.querySelector('meta[name="color-scheme"]');
+const dark = matchMedia('(prefers-color-scheme: dark)');
+
+function showTheme() {
+  const light = scheme.content === 'light dark' ? !dark.matches : scheme.content === 'light';
+  theme.setAttribute('aria-pressed', String(light));
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.content = light ? '#f8fafc' : '#0a0c10';
+  }
+}
+
+showTheme();
+theme.hidden = false;
+dark.addEventListener('change', showTheme);
+window.addEventListener('storage', event => {
+  if (event.key !== 'theme' && event.key !== null) return;
+  scheme.content = event.newValue || 'light dark';
+  showTheme();
+});
+theme.addEventListener('click', () => {
+  const next = theme.getAttribute('aria-pressed') === 'true' ? 'dark' : 'light';
+  const system = dark.matches ? 'dark' : 'light';
+  scheme.content = next === system ? 'light dark' : next;
+  showTheme();
+  try {
+    if (next === system) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', next);
+  } catch { /* The theme still works for this page. */ }
+});
+
+const demo = document.querySelector('#widget');
 const volume = document.querySelector('#volume');
 const level = demo.querySelector('output');
 const statusMessage = document.querySelector('[role="status"]');
@@ -42,13 +73,18 @@ if (recording.showModal && video.canPlayType('video/mp4')) {
 }
 
 for (const button of document.querySelectorAll('.command button')) {
+  let clearCheck;
   button.hidden = false;
   button.addEventListener('click', async () => {
     const code = button.parentElement.querySelector('code');
     try {
       await navigator.clipboard.writeText(code.textContent);
+      clearTimeout(clearCheck);
+      button.classList.add('copied');
+      clearCheck = setTimeout(() => button.classList.remove('copied'), 2000);
       announce('Copied to clipboard');
     } catch {
+      button.classList.remove('copied');
       const selection = window.getSelection();
       selection.selectAllChildren(code);
       announce('Copy the selected text manually.');

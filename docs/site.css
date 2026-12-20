@@ -6,26 +6,61 @@
 }
 
 :root {
-  color-scheme: dark;
-  --night: #061423;
-  --ink: #f7fbff;
-  --mist: #c1d1e4;
-  --mint: #61ecc9;
-  --sky: #56beff;
-  --edge: rgb(191 219 255 / 20%);
-  --header: 6rem;
+  color-scheme: light dark;
+  --ground: light-dark(#f8fafc, #0a0c10);
+  --ink: light-dark(#101926, #f7f9fc);
+  --muted: light-dark(#49586c, #aab3c2);
+  --accent: light-dark(#0668b3, #70c4ff);
+  --action: light-dark(#0768b2, #87ceff);
+  --on-action: light-dark(white, #051e30);
+  --panel: light-dark(white, #12161d);
+  --hover: light-dark(#e9f1fb, #1d242e);
+  --edge: light-dark(#d3dae4, #2b323d);
+  --green: light-dark(#108457, #63dea7);
   --ease: 160ms cubic-bezier(.2, 0, 0, 1);
   font: 500 100%/1.6 Manrope, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
-  background: var(--night);
-  scrollbar-color: #46718b var(--night);
+  background: var(--ground);
+  scrollbar-color: var(--muted) var(--ground);
+  accent-color: var(--accent);
+}
+:root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark }
+:root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light }
+@supports not (color: light-dark(black, white)) {
+  :root {
+    --ground: #f8fafc;
+    --ink: #101926;
+    --muted: #49586c;
+    --accent: #0668b3;
+    --action: #0768b2;
+    --on-action: white;
+    --panel: white;
+    --hover: #e9f1fb;
+    --edge: #d3dae4;
+    --green: #108457;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0a0c10;
+      --ink: #f7f9fc;
+      --muted: #aab3c2;
+      --accent: #70c4ff;
+      --action: #87ceff;
+      --on-action: #051e30;
+      --panel: #12161d;
+      --hover: #1d242e;
+      --edge: #2b323d;
+      --green: #63dea7;
+    }
+  }
+  .theme { display: none }
 }
 
 * { box-sizing: border-box }
 body, h1, h2, p, pre { margin: 0 }
-::selection { color: var(--night); background: var(--mint) }
-:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px }
+::selection { color: var(--on-action); background: var(--action) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
 [hidden] { display: none }
 :where(a, button, summary, input) { touch-action: manipulation; cursor: pointer }
 a { color: inherit; text-decoration: none; text-underline-offset: .24em }
@@ -39,12 +74,12 @@ button {
   place-items: center;
   min-width: 44px;
   min-height: 44px;
-  border-radius: .65rem;
+  border-radius: .6rem;
 }
 svg {
   flex: none;
-  width: 1.3em;
-  height: 1.3em;
+  width: 1.25em;
+  height: 1.25em;
   vertical-align: middle;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -52,129 +87,218 @@ svg {
 }
 svg:not([fill]) { fill: none; stroke: currentColor }
 .symbols { position: absolute; width: 0; height: 0 }
-h1, h2 { font-weight: 750; line-height: 1.1; text-wrap: balance; letter-spacing: -.03em }
-p { text-wrap: pretty; color: var(--mist) }
-.wrap { width: min(84%, 74rem); margin-inline: auto }
-.skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: var(--night); z-index: 2 }
+h1, h2 { font-weight: 750; line-height: 1.1; text-wrap: balance; letter-spacing: -.04em }
+p { text-wrap: pretty; color: var(--muted) }
+.wrap { width: min(88%, 69rem); margin-inline: auto }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: var(--panel); z-index: 2 }
 .skip:focus { top: 1rem }
 
-header, nav, nav a, .brand, .actions, .button, .requirements, footer {
+header, nav, nav a, .brand, .actions, .button, .requirements, footer, .methods, .methods fieldset, .methods label {
   display: flex;
   align-items: center;
 }
-header {
-  position: relative;
-  height: var(--header);
-  gap: clamp(2rem, 4vw, 4rem);
+header.wrap {
+  width: min(90%, 82rem);
+  min-height: 5rem;
+  gap: 1rem;
 }
 .brand {
   width: fit-content;
   min-height: 44px;
   margin-right: auto;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   letter-spacing: -.04em;
 }
-.brand span { color: var(--mint) }
 .brand img { margin-right: .55rem }
-nav { gap: clamp(1.6rem, 3.2vw, 3.25rem) }
-nav a { min-height: 44px; font-size: .96rem; font-weight: 650 }
-.button {
-  gap: .62rem;
-  padding: 0 1.4rem;
-  min-height: 3.4rem;
-  justify-content: center;
-  font-weight: 750;
-  border-radius: .9rem;
-  background: rgb(5 19 40 / 44%);
-  box-shadow: inset 0 0 0 1px rgb(224 242 255 / 38%);
+nav { gap: clamp(1.25rem, 2.6vw, 2.5rem); color: var(--muted) }
+nav a { min-height: 44px; font-size: .925rem; font-weight: 600; gap: .22rem }
+nav a svg, .installer a svg, .requirements svg, .split a:not(.button) svg { width: 1em; height: 1em; stroke-width: 2 }
+.theme { color: var(--muted) }
+.theme svg, .command button svg { grid-area: 1 / 1 }
+.command .copied svg:last-child { color: var(--green); stroke-width: 2.4 }
+.command button:not(.copied) svg:last-child, .command .copied svg:first-child,
+.theme[aria-pressed=false] svg:last-child, .theme[aria-pressed=true] svg:first-child {
+  opacity: 0;
+  scale: .25;
+  filter: blur(4px);
 }
-.github { background-color: rgb(5 19 40 / 66%); min-height: 44px; padding: 0 1rem; font-size: .94rem; border-radius: .75rem }
-.github svg:last-child, .split a svg { width: 1em; height: 1em; stroke-width: 2.2 }
+.button {
+  gap: .6rem;
+  padding: 0 1.35rem;
+  min-height: 3.25rem;
+  justify-content: center;
+  font-weight: 730;
+  border-radius: .7rem;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+.github { min-height: 44px; padding: 0 1rem; font-size: .92rem; border-radius: .6rem }
+.github svg { width: 1.2rem; height: 1.2rem }
 
 #overview {
-  margin-top: calc(-1 * var(--header));
-  padding-top: var(--header);
-  background:
-    radial-gradient(ellipse 42% 23% at 15% 76%, #02143177, transparent),
-    linear-gradient(#04152d66, transparent 17%),
-    #051832 url(assets/twilight.webp) center bottom / 100% 117% no-repeat;
-}
-.hero {
-  min-height: calc(clamp(47rem, 100svh, 61rem) - var(--header));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(23rem, 30vw, 26rem);
-  gap: 2rem;
-  align-items: center;
-  padding: 2.5rem 2.5% clamp(6.5rem, 14vh, 10rem) 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(5rem, 8vw, 8rem) clamp(4rem, 6vw, 6rem);
 }
-h1 { font-size: clamp(3.2rem, 5.45vw, 5.15rem); line-height: 1.06 }
+.intro { text-align: center; padding-inline: 1rem }
+h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 800 }
 .intro > p:first-of-type {
-  max-width: 25em;
-  margin-block: 1.6rem 2.1rem;
-  color: #e1eeff;
-  font-size: clamp(1.1rem, 1.48vw, 1.32rem);
+  max-width: 28em;
+  margin: 1.5rem auto 1.95rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.actions, .requirements { flex-wrap: wrap; justify-content: center }
+.actions { gap: .8rem }
+.primary { background: var(--action); color: var(--on-action); border-color: transparent }
+.primary svg { stroke-width: 2.1 }
+.actions a:last-child svg, .watch svg { width: 1.05em }
+.requirements { margin-top: 1rem; font-size: .84rem; font-weight: 600 }
+.requirements :is(span, a)::before { content: "·"; padding: 0 .7rem; color: var(--muted) }
+
+.stereo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  width: min(100%, 108rem);
+  margin-inline: auto;
+}
+.stereo::before, .stereo::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
+}
+.stereo::after { left: auto; right: 0; transform: scale(-1, -1) }
+.ear {
+  position: absolute;
+  width: 16.8%;
+  aspect-ratio: 7/10;
+  filter: drop-shadow(0 1.25rem 1.2rem light-dark(#10294825, #0005));
+  z-index: 1;
+}
+.ear img { position: absolute; width: 216%; height: auto }
+.ear.left { top: 18%; left: 8% }
+.ear.right { bottom: 17%; right: 8% }
+/* Both ears share a transparent image. Separate them in the gap between the tips. */
+.ear.left img {
+  top: -8%;
+  left: -10%;
+  clip-path: polygon(0 0, 56% 0, 56% 34%, 37% 56%, 37% 73%, 0 73%);
+}
+.ear.right img {
+  top: -44%;
+  right: -10%;
+  clip-path: polygon(56% 0, 100% 0, 100% 100%, 37% 100%, 37% 56%, 56% 34%);
+}
+.ear span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  padding: .38em .85em;
+  border: 1px solid var(--edge);
+  border-radius: 2em;
+  background: var(--panel);
+  font-size: clamp(.8rem, 1.1vw, 1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ear svg { width: 1.55em; height: 1em; color: var(--green) }
+.left span { bottom: 8%; left: 70% }
+.right span { top: -8%; right: 65% }
+
+#install { max-width: 57rem; scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 8vw, 8rem) }
+.installer {
+  border-radius: 1rem;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  font-size: .95rem;
+  padding-inline: 1.5rem;
+}
+.methods {
+  color: var(--muted);
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.methods fieldset { gap: 1.6rem; padding: 0; margin: 0; border: 0; min-inline-size: 0 }
+.methods label {
+  position: relative;
+  gap: .5rem;
+  font-weight: 680;
+  min-height: 3.6rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.methods input, .modes input { position: absolute; margin: 0; opacity: 0; inset: 0; width: 100%; height: 100% }
+.methods label:has(:checked) { color: var(--accent); border-color: currentColor }
+.methods label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px }
+.methods a { font-size: .85rem; padding-block: .7rem }
+.installer:has([value="store"]:checked) .terminal,
+.installer:has([value="terminal"]:checked) .store { display: none }
+.installer p { font-size: .9rem; margin-bottom: 1rem }
+.installer :is(ol, p) a, .split a:not(.button) { color: var(--accent); font-weight: 650 }
+:is(.installer, .split) :is(p, li) a { text-decoration: underline }
+ol { padding-left: 1.45rem; margin-block: 1.25rem }
+ol li + li { margin-top: .5rem }
+ol li { padding-left: .3rem }
+ol li::marker { color: var(--muted) }
+.command { display: flex; align-items: start; gap: .65rem; padding-block: 1rem }
+.command::before { content: "$"; color: var(--accent); font: 600 1rem/44px monospace }
+pre {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-block: .62rem;
+  font-size: .89rem;
   line-height: 1.55;
 }
-.actions { flex-wrap: wrap; gap: .85rem }
-.primary { background: var(--mint); color: #052838; box-shadow: 0 4px 16px #00000030 }
-.watch svg { width: 1.15em }
-.requirements {
-  flex-wrap: wrap;
-  margin-top: 1.1rem;
-  font-size: .9rem;
-  color: #e1eeff;
-  text-shadow: 0 1px 4px #000c;
-}
-.requirements a { font-weight: 700 }
-.requirements span::before { content: "·"; padding: 0 .65rem; font-weight: 800 }
-
+pre code { user-select: all }
+.command button { color: var(--muted) }
+.terminal details { border-top: 1px solid var(--edge); border-bottom: 0 }
+.terminal summary { min-height: 3.1rem; padding-block: .55rem; font-size: .94rem }
 .split {
   display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 8%;
-  padding-block: clamp(4.5rem, 8vw, 8rem);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 10%;
+  padding-block: clamp(4rem, 7vw, 7rem);
+  border-top: 1px solid var(--edge);
 }
-.split + .split, footer { border-top: 1px solid var(--edge) }
-.split h2 { font-size: clamp(2rem, 3.2vw, 2.9rem) }
-.split h2 + p { margin-block: 1.3rem }
-.split p { font-size: 1.06rem }
-.split a { color: var(--mint); font-weight: 700 }
-.split p a { text-decoration: underline }
-.split strong { color: var(--ink) }
+.split > div > h2 { font-size: clamp(2.1rem, 3.45vw, 3rem) }
+.split > div > h2 + p { margin-block: 1.3rem }
+.split > div > p { font-size: 1.05rem }
+.split > div strong { color: var(--ink) }
+#demo { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(21rem, 1fr) }
+.watch { width: fit-content; margin-top: 1.75rem }
 details { border-bottom: 1px solid var(--edge) }
-summary { display: flex; align-items: center; gap: 1.3rem; padding-block: 1.1rem; font-size: 1.18rem; font-weight: 700 }
+summary { display: flex; align-items: center; gap: 1.15rem; padding-block: 1.2rem; font-size: 1.15rem; font-weight: 700 }
 summary::-webkit-details-marker { display: none }
 summary::after {
   content: "";
-  margin: 0 .6rem .25rem auto;
+  margin: 0 .45rem .25rem auto;
   flex: none;
-  width: .56rem;
-  height: .56rem;
-  border: solid var(--mist);
+  width: .5rem;
+  height: .5rem;
+  border: solid var(--muted);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
 details[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem }
-details p:last-child { padding-bottom: 1.6rem }
-.models p { padding-left: calc(38px + 1.3rem) }
-.instructions details { margin-top: 1.75rem; border-top: 1px solid var(--edge) }
+details p:last-child { padding-bottom: 1.5rem }
+.models p { padding-left: calc(38px + 1.15rem) }
 .instructions p + p { margin-top: 1rem }
-.instructions details + details { margin-top: 0; border-top: 0 }
-.instructions summary { font-size: 1rem }
-.command {
-  display: flex;
-  align-items: start;
-  gap: .5rem;
-  margin-block: 1.1rem;
-  padding: .7rem;
-  border-radius: .85rem;
-  background: #10273a;
-  color: #ecf8ff;
-}
-pre { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding: .6rem; font-size: .93rem }
-pre code { user-select: all }
-footer { justify-content: space-between; gap: 2rem; padding-block: 2.7rem 3.5rem }
+.instructions summary { font-size: 1.05rem }
+.instructions .command { margin-block: 1rem; padding: .75rem; background: var(--panel); border-radius: .75rem }
+.instructions .command::before { display: none }
+footer { justify-content: space-between; gap: 2rem; padding-block: 2.7rem 3.5rem; border-top: 1px solid var(--edge) }
 footer .brand { font-size: 1.15rem }
 footer p { max-width: 31rem; font-size: .87rem; margin-top: .5rem }
 footer nav { flex: none; gap: 1.6rem }
@@ -182,9 +306,9 @@ footer nav { flex: none; gap: 1.6rem }
 dialog {
   width: min(92vw, 26rem);
   padding: .65rem 1rem 1rem;
-  border: none;
+  border: 1px solid var(--edge);
   border-radius: 1rem;
-  background: #202427;
+  background: var(--panel);
   color: var(--ink);
 }
 dialog::backdrop { background: rgb(0 8 18 / 80%) }
@@ -200,78 +324,86 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   border-radius: .75rem;
   padding: .75rem 1.2rem;
   background: var(--ink);
-  color: var(--night);
+  color: var(--ground);
   font-weight: 700;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  nav a:hover, summary:hover { color: var(--mint) }
-  .split a:hover, .requirements a:hover { text-decoration: underline }
-  button:hover, .button:hover { background-color: #304763 }
-  .primary:hover { background-color: #93ffe3 }
+  nav a:hover, summary:hover, .methods label:hover, .requirements a:hover, .methods a:hover { color: var(--ink) }
+  .split a:not(.button):hover, .requirements a:hover, .installer a:hover { text-decoration: underline }
+  button:hover, .button:hover { background-color: var(--hover) }
+  .primary:hover { background-color: color-mix(in srgb, var(--action), var(--ink) 18%) }
 }
 @media (prefers-reduced-motion: no-preference) {
   .button, button { transition: transform var(--ease), background-color var(--ease) }
   :is(.button, button):active:not(:focus-visible) { transform: scale(.96) }
+  .theme svg, .command button svg { transition: scale var(--ease), opacity var(--ease), filter var(--ease) }
 }
-@media (max-width: 72rem) {
-  .wrap { width: 90% }
-  .hero { padding-right: 0 }
-  .actions .button { padding-inline: 1.05rem }
+@media (min-width: 108rem) {
+  .stereo { mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent) }
 }
-@media (min-width: 58.01rem) and (max-height: 51rem) {
-  :root { --header: 5rem }
-  .hero { min-height: calc(100svh - var(--header)); padding-block: .8rem 2.8rem }
+@media (max-width: 66rem) {
+  .ear.left { left: 5% }
+  .ear.right { right: 5% }
+  .intro > p:first-of-type { max-width: 48vw }
+  .split { gap: 5% }
+  #demo { grid-template-columns: minmax(0, 1fr) minmax(23rem, 1.15fr) }
+  .left span { bottom: -16%; left: 35% }
+  .right span { top: -19%; right: 35% }
 }
-@media (max-width: 58rem) {
-  .hero { display: flex; flex-direction: column; padding: 3rem 0 9rem; gap: 3rem }
-  .intro { text-align: center }
-  h1 { font-size: clamp(2.2rem, 9.35vw, 4.5rem) }
-  .intro > p:first-of-type { margin: 1.25rem auto 1.6rem }
-  .actions, .requirements { justify-content: center }
-  #overview {
-    position: relative;
-    isolation: isolate;
-    background-color: #04152d;
-    background-image: linear-gradient(#04152d, transparent 46%), url(assets/twilight.webp);
-    background-position: center bottom;
-    background-repeat: no-repeat;
-    background-size: auto 68%;
-  }
-  #overview::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: 36rem;
-    background: url(assets/twilight.webp) 72% top / auto 48rem no-repeat;
-    mask-image: linear-gradient(transparent, #0008 27%, #0006 60%, transparent);
-  }
-  header { z-index: 1 }
-  .split { grid-template-columns: 1fr; gap: 2rem; max-width: 39rem }
-  footer { flex-direction: column; align-items: start; gap: 1rem; max-width: 39rem }
+@media (max-width: 52rem) {
+  .wrap { width: 92% }
+  header.wrap { flex-wrap: wrap; padding-top: .75rem; gap: .5rem; width: 92% }
+  header nav { order: 1; width: 100%; justify-content: space-between; gap: .5rem }
+  .brand { font-size: 1.16rem }
+  .brand img { width: 34px; height: auto; margin-right: .4rem }
+  .github { padding-inline: .75rem; gap: .4rem }
+  #overview { padding-block: 1rem 2.5rem }
+  .stereo { position: relative; width: 100%; height: clamp(11rem, 41vw, 15rem) }
+  .stereo::before, .stereo::after { width: 55% }
+  .ear { width: clamp(5.5rem, 21vw, 8rem) }
+  .ear.left { top: 4%; left: auto; right: 54% }
+  .ear.right { bottom: 6%; right: auto; left: 54% }
+  .ear span { font-size: .75rem; gap: .35em; padding-inline: .6em }
+  .left span { bottom: -8%; left: auto; right: 78% }
+  .right span { top: -27%; right: auto; left: 68% }
+  h1 { font-size: clamp(2.85rem, 10.6vw, 4rem); margin-top: .85rem }
+  .intro > p:first-of-type { max-width: 26rem; margin-block: 1.15rem 1.5rem }
+  .split, #demo { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem; padding-block: 3.75rem }
+  footer { flex-direction: column; align-items: start; gap: 1rem; max-width: 38rem }
 }
-@media (max-width: 44rem) {
-  :root { --header: 7.3rem }
-  header { flex-wrap: wrap; align-content: center; gap: 0; padding-top: .8rem }
-  header nav { order: 1; width: 100%; justify-content: space-between; margin-top: .5rem }
-  .brand { font-size: 1.25rem }
-  .brand img { width: 34px; height: auto }
-  .github { padding-inline: .75rem }
-  .hero { padding: 2.35rem 0 9rem; gap: 2.5rem }
-  .intro > p:first-of-type { font-size: 1rem; max-width: 23rem }
-  .actions { gap: .55rem }
-  .actions .button { font-size: .88rem; padding-inline: .75rem; min-height: 3rem; gap: .45rem }
-  .requirements { font-size: .8rem }
-  .requirements span::before { padding: 0 .4rem }
-  nav a { font-size: .9rem }
-  footer nav { flex-wrap: wrap; gap: 1rem }
+@media (max-width: 36rem) {
+  .actions { gap: .6rem }
+  .actions .button { font-size: .88rem; padding-inline: .8rem; min-height: 3rem; gap: .42rem }
+  .requirements { font-size: .78rem }
+  .requirements :is(span, a)::before { padding: 0 .45rem }
+  .installer { padding-inline: 1rem }
+  .methods { flex-wrap: wrap; gap: .6rem; font-size: .88rem }
+  .methods fieldset { gap: 1rem }
+  .methods a { font-size: .8rem }
+  .methods label { gap: .25rem }
   .models p { padding-left: 0 }
-  .split { padding-block: 3.5rem }
-  .command { padding: .3rem; gap: 0 }
+  .command { gap: .35rem; padding-block: .7rem }
+  pre { font-size: .87rem }
+  footer nav { flex-wrap: wrap; gap: 1rem }
+}
+@media (max-width: 26rem) {
+  .methods label svg { display: none }
+  .methods fieldset { gap: .85rem }
+  nav a { font-size: .84rem }
 }
 @media (max-width: 23rem) {
-  .github svg:last-child { display: none }
-  .actions { flex-direction: column }
-  .actions .button { width: 100% }
+  .actions .button { padding-inline: .45rem; font-size: .78rem }
+  .github { padding-inline: .5rem; font-size: .86rem }
+  .brand { font-size: 1rem }
+  .methods, .methods a { font-size: .77rem }
+  .actions { gap: .4rem }
+  .left span { right: 65%; bottom: -14% }
+  .right span { left: 55%; top: -26% }
+  .requirements { font-size: .75rem }
+  .command::before { display: none }
+}
+@media (forced-colors: active) {
+  .methods label:has(:checked) { border-color: Highlight }
 }
