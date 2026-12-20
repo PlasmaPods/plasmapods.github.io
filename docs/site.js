@@ -30,6 +30,43 @@ theme.addEventListener('click', () => {
   } catch { /* The theme still works for this page. */ }
 });
 
+const overview = document.querySelector('#overview');
+const signals = document.querySelectorAll('.signal');
+const followMouse = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function resetSignal(signal) {
+  if (!signal.classList.contains('active')) return;
+  signal.classList.remove('active');
+  signal.firstElementChild.style.transform = '';
+}
+
+function resetSignals() {
+  signals.forEach(resetSignal);
+}
+
+overview.addEventListener('pointermove', event => {
+  if (!followMouse.matches || event.pointerType !== 'mouse') return;
+  if (event.target.closest('a')) return resetSignals();
+  const frames = Array.from(signals, signal => signal.getBoundingClientRect());
+  signals.forEach((signal, index) => {
+    // Measure the fixed frame. The right signal is rotated half a turn.
+    const box = frames[index];
+    const x = (index ? box.right - event.clientX : event.clientX - box.left) / box.width;
+    const y = (index ? box.bottom - event.clientY : event.clientY - box.top) / box.height;
+    // The SVG fades out at 83% of its width, before the headline.
+    if (x < 0 || x > 0.83 || y < 0 || y > 1) return resetSignal(signal);
+    signal.classList.toggle('active', true);
+    signal.firstElementChild.style.transform =
+      `translateY(${(y - 0.5) * 10}%) scaleX(${0.9 + x * 0.12}) skewY(${(x - 0.35) * 9}deg)`;
+  });
+});
+overview.addEventListener('pointerleave', resetSignals);
+overview.addEventListener('pointercancel', resetSignals);
+window.addEventListener('blur', resetSignals);
+followMouse.addEventListener('change', () => {
+  if (!followMouse.matches) resetSignals();
+});
+
 const demo = document.querySelector('#widget');
 const volume = document.querySelector('#volume');
 const level = demo.querySelector('output');

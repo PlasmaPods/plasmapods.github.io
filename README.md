@@ -8,6 +8,8 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 
 ## Check a change
 
+- Move the mouse across each earbud. Only the nearby wave should move and change color. Move to the headline, then leave the page. Both waves should settle. Check that the earbuds, battery readings and text stay still.
+- Enable reduced motion while a wave is moving. Both waves should return to rest immediately. Check that touch input and keyboard navigation leave them still.
 - Navigate by headings. Confirm that **Install PlasmaPods** follows the page title and **AirPods Pro 2** sits under **Try the widget**.
 - Select **Install PlasmaPods**. Use the arrow keys to switch between **Terminal** and **KDE Store**. Check both methods with JavaScript disabled.
 - Switch between the light and dark themes. Reload the page. Select the system theme again. Change your system preference and check that the site follows it.

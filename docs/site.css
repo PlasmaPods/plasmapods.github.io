@@ -169,14 +169,33 @@ h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 80
   width: min(100%, 108rem);
   margin-inline: auto;
 }
-.stereo::before, .stereo::after {
-  content: "";
+.signal {
   position: absolute;
   inset: 0 auto 0 0;
   width: 40%;
-  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
 }
-.stereo::after { left: auto; right: 0; transform: scale(-1, -1) }
+.signal + .signal { left: auto; right: 0; scale: -1 }
+.signal span {
+  position: absolute;
+  inset: 0;
+  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
+  transform-origin: left center;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .signal span { transition: transform var(--ease) }
+  @supports (mask-image: url(assets/signal.svg)) {
+    .signal span::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      mask: url(assets/signal.svg) center / 100% 100% no-repeat;
+      background: radial-gradient(ellipse at 30% 42%, light-dark(#0870cf, #b4f4ff), transparent 62%);
+      opacity: 0;
+      transition: opacity var(--ease);
+    }
+    .signal.active span::after { opacity: 1 }
+  }
+}
 .ear {
   position: absolute;
   width: 16.8%;
@@ -365,7 +384,7 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .github { padding-inline: .75rem; gap: .4rem }
   #overview { padding-block: 1rem 2.5rem }
   .stereo { position: relative; width: 100%; height: clamp(11rem, 41vw, 15rem) }
-  .stereo::before, .stereo::after { width: 55% }
+  .signal { width: 55% }
   .ear { width: clamp(5.5rem, 21vw, 8rem) }
   .ear.left { top: 4%; left: auto; right: 54% }
   .ear.right { bottom: 6%; right: auto; left: 54% }
