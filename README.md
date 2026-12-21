@@ -25,7 +25,7 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 
 ## Credits
 
-The site uses the [GNU Affero General Public License v3](LICENSE). The Coppia mark, widget illustrations, control icons and panel demo come from [PlasmaPods at c553e6c](https://github.com/Lucenx9/PlasmaPods/tree/c553e6c3784699f4b115c76782e2af10484f866a), copyright 2026 Lucenx9. The demo recording is an MP4 conversion of the upstream English GIF.
+The site uses the [GNU Affero General Public License v3](LICENSE). The Coppia mark, widget illustrations and control icons come from [PlasmaPods at c553e6c](https://github.com/Lucenx9/PlasmaPods/tree/c553e6c3784699f4b115c76782e2af10484f866a), copyright 2026 Lucenx9. The [silent recording](docs/assets/widget.mp4) shows the [PlasmaPods 0.1.0 Beta 6 panel](https://github.com/Lucenx9/PlasmaPods/tree/v0.1.0-beta.6) running in demo mode with simulated AirPods Pro 2.
 
 The [Manrope](https://github.com/googlefonts/manrope) Latin variable font comes from Google Fonts v23 under the [SIL Open Font License 1.1](docs/assets/manrope-OFL.txt). The GitHub mark identifies the upstream repository. OpenAI image generation produced the [earbud illustration](docs/assets/airpods.webp). The [prompt](docs/assets/airpods.webp.json) accompanies it. The [social preview](docs/assets/social-preview.png) shows the dark theme.
 
