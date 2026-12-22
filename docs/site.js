@@ -86,10 +86,22 @@ function showVolume() {
   level.value = volume.value + '%';
 }
 
+const ambient = demo.querySelector('.strength input');
+
+function showAmbient() {
+  demo.parentElement.style.setProperty('--ambient', ambient.value / 100);
+}
+
 level.hidden = false;
+ambient.addEventListener('input', showAmbient);
+window.addEventListener('pageshow', showAmbient);
 volume.addEventListener('input', showVolume);
 window.addEventListener('pageshow', showVolume);
-demo.addEventListener('reset', () => announce('Demo reset'));
+demo.addEventListener('reset', () => {
+  announce('Demo reset');
+  // The controls return to their defaults after this event.
+  setTimeout(showAmbient);
+});
 
 const recording = document.querySelector('dialog');
 const video = recording.querySelector('video');
@@ -111,6 +123,14 @@ if (recording.showModal && video.canPlayType('video/mp4')) {
     });
   });
   recording.addEventListener('close', () => video.pause());
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    recording.addEventListener('click', event => {
+      if (event.target !== recording) return;
+      const box = recording.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) recording.close();
+    });
+  }
 }
 
 for (const button of document.querySelectorAll('.command button')) {

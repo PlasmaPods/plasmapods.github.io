@@ -158,9 +158,9 @@ Use the local variable Manrope for headings, copy and controls. Balance the tigh
 
 ## Layout
 
-Center content within 69rem and the installer within 57rem. Give the header more room (82rem). Divide explanatory sections into two columns with a 10% gap, narrowing to 5% at 66rem.
+Center content within 69rem and the installer within 57rem. Give the header more room (82rem). Center the demo between two waves that span the page. Divide explanatory sections into two columns with a 10% gap, narrowing to 5% at 66rem. Separate sections with space and keep lines for table rows, disclosures and the footer.
 
-At 52rem and below, move the paired earbuds above the title, put navigation on its own row and stack sections within 38rem. At 36rem tighten the actions and installer. At 27rem reduce widget padding while keeping the four modes together.
+At 52rem and below, move the paired earbuds above the title, put navigation on its own row and stack sections within 38rem. The demo waves become a strip above the widget. At 36rem tighten the actions and installer. At 27rem reduce widget padding while keeping the four modes together.
 
 ## Elevation & Depth
 
@@ -173,10 +173,12 @@ Round panels more than buttons. Reserve capsules for compact readings and switch
 ## Components
 
 - **Waveform.** When a mouse approaches an earbud, tilt and tint the dotted wave on that side. Use the same 160ms easing as the controls. Keep the earbuds and readings fixed. Leave both waves still for touch, keyboard and reduced motion.
+- **Outside sound.** The waves beside the demo widget grow and flatten with the selected listening mode and the ambient noise slider. The height is an illustration, so describe it as rough. Take 450ms to change. With reduced motion, jump to the new height.
+- **Compatibility table.** One row per model with the same controls. Mark support with a blue check and a missing control with a short dash. Name both for screen readers.
 - **Navigation and actions.** Keep text links visible on phones. Pair the filled install action with a bordered demo link. Icon buttons have a 44px minimum target and an accessible name.
 - **Installer.** Native radios switch instructions in place. Underline the active method. Copy only the command, show a green check for two seconds and announce the result. If copying fails, select the text for manual copying.
 - **Widget.** Label the readings as simulated. Pair each gauge with a percentage and device name. Mark the selected mode with a blue inset stroke and heavier type. Show the ambient noise slider only in Adaptive mode.
-- **Details and video.** A chevron turns when a native disclosure opens. Keep playback controls, a text description and a close button in the video dialog.
+- **Details and video.** A chevron turns while a native disclosure opens over 220ms. The video dialog fades in from 97% scale and closes with Escape, the close button or a click outside. Keep playback controls, a text description and a close button in the video dialog.
 - **Feedback.** Use a 3px focus outline with a 4px gap. Radio labels use a tighter 2px outline with a 1px gap. Limit hover effects to fine pointers. Skip transitions and press scaling when visitors request reduced motion.
 
 ## Do's and Don'ts
