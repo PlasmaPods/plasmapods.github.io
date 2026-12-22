@@ -18,12 +18,15 @@
   --edge: light-dark(#d3dae4, #2b323d);
   --green: light-dark(#108457, #63dea7);
   --ease: 160ms cubic-bezier(.2, 0, 0, 1);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   font: 500 100%/1.6 Manrope, system-ui, sans-serif;
+  font-size-adjust: from-font;
   -webkit-font-smoothing: antialiased;
   color: var(--ink);
   background: var(--ground);
   scrollbar-color: var(--muted) var(--ground);
   accent-color: var(--accent);
+  --section: clamp(3.25rem, 5.5vw, 5.5rem);
 }
 :root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark }
 :root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light }
@@ -94,7 +97,7 @@ p { text-wrap: pretty; color: var(--muted) }
 .skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: var(--panel); z-index: 2 }
 .skip:focus { top: 1rem }
 
-header, nav, nav a, .brand, .actions, .button, .requirements, footer, .methods, .methods fieldset, .methods label {
+header, nav, nav a, .brand, .actions, .button, footer, .methods, .methods fieldset, .methods label {
   display: flex;
   align-items: center;
 }
@@ -114,7 +117,7 @@ header.wrap {
 .brand img { margin-right: .55rem }
 nav { gap: clamp(1.25rem, 2.6vw, 2.5rem); color: var(--muted) }
 nav a { min-height: 44px; font-size: .925rem; font-weight: 600; gap: .22rem }
-nav a svg, .installer a svg, .requirements svg, .split a:not(.button) svg { width: 1em; height: 1em; stroke-width: 2 }
+nav a svg, .installer a svg, main section > a svg, .split a svg { width: 1em; height: 1em; stroke-width: 2 }
 .theme { color: var(--muted) }
 .theme svg, .command button svg { grid-area: 1 / 1 }
 .command .copied svg:last-child { color: var(--green); stroke-width: 2.4 }
@@ -153,13 +156,12 @@ h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 80
   line-height: 1.55;
   text-wrap: balance;
 }
-.actions, .requirements { flex-wrap: wrap; justify-content: center }
-.actions { gap: .8rem }
+.actions { flex-wrap: wrap; justify-content: center; gap: .8rem }
 .primary { background: var(--action); color: var(--on-action); border-color: transparent }
 .primary svg { stroke-width: 2.1 }
 .actions a:last-child svg, .watch svg { width: 1.05em }
 .requirements { margin-top: 1rem; font-size: .84rem; font-weight: 600 }
-.requirements :is(span, a)::before { content: "·"; padding: 0 .7rem; color: var(--muted) }
+.requirements a { text-decoration: underline }
 
 .stereo {
   position: absolute;
@@ -234,7 +236,7 @@ h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 80
 .left span { bottom: 8%; left: 70% }
 .right span { top: -8%; right: 65% }
 
-#install { max-width: 57rem; scroll-margin-top: 2rem; margin-bottom: clamp(5rem, 8vw, 8rem) }
+#install { max-width: 57rem; scroll-margin-top: 2rem; margin-bottom: clamp(1rem, 2.5vw, 2.5rem) }
 .installer {
   border-radius: 1rem;
   border: 1px solid var(--edge);
@@ -263,7 +265,7 @@ h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 80
 .installer:has([value="store"]:checked) .terminal,
 .installer:has([value="terminal"]:checked) .store { display: none }
 .installer p { font-size: .9rem; margin-bottom: 1rem }
-.installer :is(ol, p) a, .split a:not(.button) { color: var(--accent); font-weight: 650 }
+.installer :is(ol, p) a, main section > a, .split a { color: var(--accent); font-weight: 650 }
 :is(.installer, .split) :is(p, li) a { text-decoration: underline }
 ol { padding-left: 1.45rem; margin-block: 1.25rem }
 ol li + li { margin-top: .5rem }
@@ -281,6 +283,7 @@ pre {
   line-height: 1.55;
 }
 pre code { user-select: all }
+:is(pre, code) { font-size-adjust: none }
 .command button { color: var(--muted) }
 .terminal details { border-top: 1px solid var(--edge); border-bottom: 0 }
 .terminal summary { min-height: 3.1rem; padding-block: .55rem; font-size: .94rem }
@@ -288,15 +291,73 @@ pre code { user-select: all }
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   gap: 10%;
-  padding-block: clamp(4rem, 7vw, 7rem);
-  border-top: 1px solid var(--edge);
+  padding-block: var(--section);
 }
-.split > div > h2 { font-size: clamp(2.1rem, 3.45vw, 3rem) }
+.split > div > h2, .lead h2 { font-size: clamp(2.1rem, 3.45vw, 3rem) }
 .split > div > h2 + p { margin-block: 1.3rem }
 .split > div > p { font-size: 1.05rem }
 .split > div strong { color: var(--ink) }
-#demo { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(21rem, 1fr) }
-.watch { width: fit-content; margin-top: 1.75rem }
+.lead { max-width: 34rem; font-size: 1.05rem }
+.lead h2 + p { margin-top: 1rem }
+#demo .lead p { text-wrap: balance }
+#demo #widget { width: min(92%, 26rem) }
+
+#demo {
+  /* Share of outside sound that reaches the ear. An illustration, not a measurement. */
+  --outside: .5;
+  display: grid;
+  justify-items: center;
+  gap: 2.25rem;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: var(--section);
+}
+#demo:has([value="transparency"]:checked) { --outside: 1 }
+#demo:has([value="adaptive"]:checked) { --outside: calc(.12 + var(--ambient, .58) * .7) }
+#demo:has([value="anc"]:checked) { --outside: .05 }
+#demo .lead { padding-inline: 1rem; text-align: center }
+.watch { width: fit-content; margin: 1.5rem auto 0 }
+.outside {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: min(100%, 108rem);
+  margin-inline: auto;
+  pointer-events: none;
+}
+.outside span {
+  position: absolute;
+  inset: 24% auto 14% 0;
+  width: 50%;
+  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
+  transform: scaleY(var(--outside));
+}
+.outside span + span { left: auto; right: 0; transform: rotate(180deg) scaleY(var(--outside)) }
+
+#settings { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center }
+#settings > img {
+  width: min(100%, 25rem);
+  height: auto;
+  justify-self: center;
+  border: 1px solid light-dark(#202326, #2b323d);
+  border-radius: 1rem;
+}
+#settings h3 { margin-top: 1.5rem; font-size: 1.15rem; letter-spacing: -.02em }
+#settings h3 + p { margin-top: .35rem; font-size: 1rem; max-width: 32rem }
+
+#compatibility { padding-block: var(--section) }
+#compatibility > p { max-width: 42rem; margin-block: 1.5rem .75rem }
+table { width: 100%; margin-top: 2rem; border-collapse: collapse; line-height: 1.3 }
+th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--edge) }
+thead th { vertical-align: bottom; color: var(--muted); font-size: .9rem; font-weight: 650 }
+thead th:not(:first-child) { width: 16% }
+th:first-child { padding-left: 0; text-align: left }
+tbody th { font-weight: 700 }
+tbody img { width: 28px; height: 34px; margin-right: 1rem; vertical-align: middle }
+td { text-align: center }
+td svg { color: var(--accent); stroke-width: 2.6 }
+td span { display: inline-block; width: .7rem; height: 2px; vertical-align: middle; background: var(--muted); opacity: .6 }
 details { border-bottom: 1px solid var(--edge) }
 summary { display: flex; align-items: center; gap: 1.15rem; padding-block: 1.2rem; font-size: 1.15rem; font-weight: 700 }
 summary::-webkit-details-marker { display: none }
@@ -312,7 +373,6 @@ summary::after {
 }
 details[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem }
 details p:last-child { padding-bottom: 1.5rem }
-.models p { padding-left: calc(38px + 1.15rem) }
 .instructions p + p { margin-top: 1rem }
 .instructions summary { font-size: 1.05rem }
 .instructions .command { margin-block: 1rem; padding: .75rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .75rem }
@@ -350,11 +410,33 @@ dialog p { margin-top: .6rem; font-size: .9rem }
 
 @media (hover: hover) and (pointer: fine) {
   nav a:hover, summary:hover, .methods label:hover, .requirements a:hover, .methods a:hover { color: var(--ink) }
-  .split a:not(.button):hover, .requirements a:hover, .installer a:hover { text-decoration: underline }
+  main section > a:hover, .split a:hover, .installer a:hover { text-decoration: underline }
   button:hover, .button:hover { background-color: var(--hover) }
   .primary:hover { background-color: color-mix(in srgb, var(--action), var(--ink) 18%) }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; scroll-behavior: smooth }
+  .outside span { transition: transform 450ms var(--ease-out) }
+  summary::after { transition: transform var(--ease), margin var(--ease) }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      overflow-clip-margin: 8px;
+      transition: height 220ms var(--ease-out), content-visibility 220ms allow-discrete;
+    }
+    details[open]::details-content { height: auto }
+  }
+  dialog, dialog::backdrop {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out), display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  dialog { scale: .97 }
+  dialog[open], dialog[open]::backdrop { opacity: 1; scale: 1 }
+  @starting-style {
+    dialog[open], dialog[open]::backdrop { opacity: 0 }
+    dialog[open] { scale: .97 }
+  }
   .button, button { transition: transform var(--ease), background-color var(--ease) }
   :is(.button, button):active:not(:focus-visible) { transform: scale(.96) }
   .theme svg, .command button svg { transition: scale var(--ease), opacity var(--ease), filter var(--ease) }
@@ -371,7 +453,6 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .ear.right { right: 5% }
   .intro > p:first-of-type { max-width: 48vw }
   .split { gap: 5% }
-  #demo { grid-template-columns: minmax(0, 1fr) minmax(23rem, 1.15fr) }
   .left span { bottom: -16%; left: 35% }
   .right span { top: -19%; right: 35% }
 }
@@ -393,20 +474,28 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .right span { top: -27%; right: auto; left: 68% }
   h1 { font-size: clamp(2.85rem, 10.6vw, 4rem); margin-top: .85rem }
   .intro > p:first-of-type { max-width: 26rem; margin-block: 1.15rem 1.5rem }
-  .split, #demo { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem; padding-block: 3.75rem }
+  .split, #settings { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem }
+  #settings > img { order: 1 }
+  #compatibility { max-width: 38rem }
+  /* The panel fills the screen, so the waves move into a strip above it. */
+  #demo { gap: 1.5rem }
+  .outside { position: relative; height: clamp(7rem, 24vw, 10rem) }
+  .outside span { inset-block: 0; width: 58% }
   footer { flex-direction: column; align-items: start; gap: 1rem; max-width: 38rem }
 }
 @media (max-width: 36rem) {
   .actions { gap: .6rem }
   .actions .button { font-size: .88rem; padding-inline: .8rem; min-height: 3rem; gap: .42rem }
   .requirements { font-size: .78rem }
-  .requirements :is(span, a)::before { padding: 0 .45rem }
   .installer { padding-inline: 1rem }
+  th, td { padding-inline: .2rem }
+  thead th { font-size: .75rem }
+  tbody th { font-size: .92rem }
+  tbody img { margin-right: .55rem }
   .methods { flex-wrap: wrap; gap: .6rem; font-size: .88rem }
   .methods fieldset { gap: 1rem }
   .methods a { font-size: .8rem }
   .methods label { gap: .25rem }
-  .models p { padding-left: 0 }
   .command { gap: .35rem; padding-block: .7rem }
   pre { font-size: .87rem }
   footer nav { flex-wrap: wrap; gap: 1rem }
@@ -415,6 +504,7 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .methods label svg { display: none }
   .methods fieldset { gap: .85rem }
   nav a { font-size: .84rem }
+  tbody img { display: none }
 }
 @media (max-width: 23rem) {
   .actions .button { padding-inline: .45rem; font-size: .78rem }

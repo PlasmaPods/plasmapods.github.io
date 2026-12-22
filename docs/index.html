@@ -83,11 +83,11 @@
         <div class="signal"><span></span></div>
         <div class="signal"><span></span></div>
         <div class="ear left">
-          <img src="assets/airpods.webp" fetchpriority="high" width="1254" height="1254" alt="">
+          <img src="assets/airpods.webp" srcset="assets/airpods-640.webp 640w, assets/airpods.webp 1254w" sizes="(max-width: 52rem) clamp(11.9rem, 45.4vw, 17.3rem), min(36.3vw, 39.2rem)" fetchpriority="high" width="1254" height="1254" alt="">
           <span>L <svg><use href="#battery"/></svg> 86%</span>
         </div>
         <div class="ear right">
-          <img src="assets/airpods.webp" width="1254" height="1254" alt="">
+          <img src="assets/airpods.webp" srcset="assets/airpods-640.webp 640w, assets/airpods.webp 1254w" sizes="(max-width: 52rem) clamp(11.9rem, 45.4vw, 17.3rem), min(36.3vw, 39.2rem)" width="1254" height="1254" alt="">
           <span>R <svg><use href="#battery"/></svg> 92%</span>
         </div>
       </div>
@@ -105,8 +105,7 @@
           </a>
         </div>
         <p class="requirements">
-          Linux x86-64 <span>Plasma 6.3+</span>
-          <a href="https://github.com/Lucenx9/PlasmaPods/releases">Public beta <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/Lucenx9/PlasmaPods/releases">Public beta</a> for Linux x86-64 with Plasma 6.3 or later.
         </p>
       </div>
     </section>
@@ -161,16 +160,12 @@
       </div>
     </section>
 
-    <section id="demo" class="wrap split">
-      <div>
+    <section id="demo">
+      <div class="lead">
         <h2>Try the widget</h2>
-        <p>Switch from Adaptive to Transparency. Move the volume slider or turn Auto Pause off.</p>
-        <p>This demo simulates AirPods Pro 2. It does not connect to your headphones or change your system volume.</p>
-        <a class="button watch" href="assets/widget.mp4">
-          <svg aria-hidden="true"><use href="#play"/></svg>
-          Watch demo
-        </a>
+        <p>Pick a listening mode. The waves show roughly how much outside sound it lets in.</p>
       </div>
+      <div class="outside" aria-hidden="true"><span></span><span></span></div>
       <!-- [html-validate-disable-next wcag/h32 -- The preview resets locally and never submits device settings.] -->
       <form id="widget" aria-label="Interactive widget demo" autocomplete="off">
         <div class="device">
@@ -185,15 +180,15 @@
 
         <ul class="batteries" aria-label="Simulated battery levels">
           <li>
-            <div class="ring" style="--level:86%"><img src="assets/bud.svg" alt=""></div>
+            <div class="ring" style="--level:86%"><img src="assets/bud.svg" width="96" height="92" alt=""></div>
             <strong>86%</strong> Left
           </li>
           <li>
-            <div class="ring" style="--level:92%"><img class="right" src="assets/bud.svg" alt=""></div>
+            <div class="ring" style="--level:92%"><img class="right" src="assets/bud.svg" width="96" height="92" alt=""></div>
             <strong>92%</strong> Right
           </li>
           <li>
-            <div class="ring" style="--level:64%"><img src="assets/case.svg" alt=""></div>
+            <div class="ring" style="--level:64%"><img src="assets/case.svg" width="96" height="92" alt=""></div>
             <strong>64%<svg viewBox="0 0 24 24" role="img" aria-label="Charging"><path d="M14 2 4.5 14h6L10 22l9.5-12h-6Z"/></svg></strong> Case
           </li>
         </ul>
@@ -248,28 +243,122 @@
           <output for="volume" hidden>62%</output>
         </div>
       </form>
+      <div class="lead">
+        <p>This demo simulates AirPods Pro 2. It does not connect to your headphones or change your system volume.</p>
+        <a class="button watch" href="assets/widget.mp4">
+          <svg aria-hidden="true"><use href="#play"/></svg>
+          Watch demo
+        </a>
+      </div>
     </section>
 
-    <section id="compatibility" class="wrap split">
+    <section id="settings" class="wrap split">
+      <img src="assets/settings.webp" loading="lazy" width="804" height="1260" alt="AirPods Settings in Plasma, listing audio and playback, listening profiles, AirPods controls, notifications, proximity, battery history, diagnostics and updates.">
       <div>
-        <h2>Model compatibility</h2>
-        <p>Support for all models is experimental. Controls vary by firmware, and no model has passed the full hardware checklist yet.</p>
-        <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/compatibility.md">Model numbers and test results <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <h2>More in AirPods Settings</h2>
+        <h3>Listening profiles</h3>
+        <p>Save listening settings for a pair. Assign an app to apply them when it starts playing.</p>
+        <h3>Press and call controls</h3>
+        <p>Choose what a press does, how it handles calls and how loud the tones are.</p>
+        <h3>HD microphone</h3>
+        <p>Keep stereo playback while you talk in a call. This input is experimental. <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/microphone.md">Check what it needs</a>.</p>
+        <h3>Nearby auto-connect</h3>
+        <p>Connect your AirPods when you open the case. You turn it on for each pair.</p>
+        <h3>Battery history</h3>
+        <p>Turn it on to save recent battery levels on your computer. Clear them at any time.</p>
       </div>
-      <div class="models">
-        <details>
-          <summary><img src="assets/bud.svg" loading="lazy" width="38" height="46" alt="">AirPods Pro</summary>
-          <p>AirPods Pro 1 offer noise cancellation and Transparency. Pro 2 and 3 add Adaptive Audio, Personalized Volume and Conversation Awareness.</p>
-        </details>
-        <details>
-          <summary><img src="assets/open.svg" loading="lazy" width="38" height="46" alt="">AirPods</summary>
-          <p>AirPods 1, 2, 3 and standard AirPods 4 show battery levels and offer volume control. AirPods 4 with ANC and both AirPods 5 variants also have noise control, including Adaptive Audio.</p>
-        </details>
-        <details>
-          <summary><img src="assets/max.svg" loading="lazy" width="38" height="46" alt="">AirPods Max</summary>
-          <p>Both generations use a single battery gauge and have noise cancellation and Transparency controls. Max 2 adds Adaptive Audio.</p>
-        </details>
+    </section>
+
+    <section id="compatibility" class="wrap" aria-labelledby="compatibility-title">
+      <div class="lead">
+        <h2 id="compatibility-title">Model compatibility</h2>
+        <p>Every model shows battery levels and has volume control. The rest depends on your AirPods and their firmware.</p>
       </div>
+      <table aria-labelledby="compatibility-title">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Press controls</th>
+            <th scope="col">Noise control</th>
+            <th scope="col">Adaptive Audio</th>
+            <th scope="col">HD mic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><img src="assets/classic.svg" loading="lazy" width="38" height="46" alt="">AirPods 1 and 2</th>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/third.svg" loading="lazy" width="38" height="46" alt="">AirPods 3</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/open.svg" loading="lazy" width="38" height="46" alt="">AirPods 4</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/open.svg" loading="lazy" width="38" height="46" alt="">AirPods 4 with ANC</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/open.svg" loading="lazy" width="38" height="46" alt="">AirPods 5, both cases</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/bud.svg" loading="lazy" width="38" height="46" alt="">AirPods Pro 1</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/bud.svg" loading="lazy" width="38" height="46" alt="">AirPods Pro 2</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/pro3.svg" loading="lazy" width="38" height="46" alt="">AirPods Pro 3</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/max.svg" loading="lazy" width="38" height="46" alt="">AirPods Max 1</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><span role="img" aria-label="No"></span></td>
+            <td><span role="img" aria-label="No"></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><img src="assets/max.svg" loading="lazy" width="38" height="46" alt="">AirPods Max 2</th>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+            <td><svg role="img" aria-label="Yes"><use href="#check"/></svg></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Support for all models is experimental, and no model has passed the full hardware checklist yet. Models with Adaptive Audio also have Conversation Awareness and Personalized Volume.</p>
+      <a href="https://github.com/Lucenx9/PlasmaPods/blob/main/docs/compatibility.md">Model numbers and test results <svg aria-hidden="true"><use href="#external"/></svg></a>
     </section>
 
     <section class="wrap split">
@@ -316,7 +405,7 @@ cd PlasmaPods
     </nav>
   </footer>
 
-  <dialog aria-labelledby="video-title">
+  <dialog aria-labelledby="video-title" closedby="any">
     <div>
       <h2 id="video-title">PlasmaPods demo</h2>
       <form method="dialog">
