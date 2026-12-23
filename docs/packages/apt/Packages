@@ -1,33 +1,33 @@
 Package: plasmapods-service
 Architecture: amd64
-Version: 0.1.0~beta.6-1
+Version: 0.1.0~beta.7-1
 Maintainer: Lucenx9 <Lucenx9@users.noreply.github.com>
 Depends: libc6 (>= 2.39), libdbus-1-3 (>= 1.10), libgcc-s1 (>= 4.2), plasma-workspace (>= 4:6.3), qml6-module-org-kde-kirigami, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qt6-svg-plugins, bluez, systemd
 Recommends: pulseaudio-utils, libnotify-bin
 Conflicts: plasmapods
-Filename: ./plasmapods-service_0.1.0.beta.6-1_amd64.deb
-Size: 2927720
-MD5sum: 8e0a30660fc10192352c0b5ad8ff9b18
-SHA1: 34b359d9a37cdaacd8332090d1c34bb0a3aa23b4
-SHA256: b7f1e0b9a11dabd1eef1057e9e376f4243f796a4add60ac65eb71ff65003706d
-SHA512: 60b03d17b4dba43f3f64be04ecd3658d814a84e51b078e9625262e00010c6d183fb2adeecb6f577d906cd04e80164a3788b999f9fc45b71cf2135d55d7d6ac14
+Filename: ./plasmapods-service_0.1.0.beta.7-1_amd64.deb
+Size: 2965124
+MD5sum: 7534a692d2f1a4b6772a228895ecf88d
+SHA1: d68aff588e48382545c7f6a1ed615f203251964d
+SHA256: 129fde9179010c79165c8ff69d885565a693ecec5785b6d2d312bf28a9b378ac
+SHA512: 368f82d1e0b49db6ab61f47541a0d3a1ec5e7a78ba9f572e834c9f07179877e082986245ddf49937a38f6bcc3530982a2422e29fa6a667f3e233cdd4687e2bf3
 Homepage: https://github.com/Lucenx9/PlasmaPods
 Description: AirPods controls for KDE Plasma 6
  User service and CLI for battery levels and listening modes.
 
 Package: plasmapods
 Architecture: amd64
-Version: 0.1.0~beta.6-1
+Version: 0.1.0~beta.7-1
 Maintainer: Lucenx9 <Lucenx9@users.noreply.github.com>
 Depends: libc6 (>= 2.39), libdbus-1-3 (>= 1.10), libgcc-s1 (>= 4.2), plasma-workspace (>= 4:6.3), qml6-module-org-kde-kirigami, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qt6-svg-plugins, bluez, systemd
 Recommends: pulseaudio-utils, libnotify-bin
 Conflicts: plasmapods-service
-Filename: ./plasmapods_0.1.0.beta.6-1_amd64.deb
-Size: 2969068
-MD5sum: 387ae4d119dd3518fe172959b982f149
-SHA1: c5b858644ddef3621c0e5fed008a592902058f5d
-SHA256: 0e55ffee015e721410df21696a9cd797ac547d2f9b3c4503ca76705d67b84d18
-SHA512: 812debdd0cfaa568f8c11ecf2f4745d5f2efc9251c4c03475736bff23f479ed01419abe9e4c232d9e9a540a188527b2ee4bc3050d3305aacd90a1ce2d77d02ef
+Filename: ./plasmapods_0.1.0.beta.7-1_amd64.deb
+Size: 3010488
+MD5sum: 13d218e02e4f32e6c7077ffc48549cc5
+SHA1: 8d7ab3ba3000f676019611992fc4cd595505de7f
+SHA256: 1c3fe2fa385d9ae8bd12b787ef59e3f808450bfb2dcf9a2d8ad30995d0781288
+SHA512: b6dff62005887725cb368ff95b65cd98e68c786438ee3a85d0ef8ab3e89c9c612cf116398c280816fe1dd2991366579eac59e1f338d658e86f93c8be50d435ea
 Homepage: https://github.com/Lucenx9/PlasmaPods
 Description: AirPods controls for KDE Plasma 6
  User service and CLI for battery levels and listening modes.

@@ -1,32 +1,32 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
-Date: Mon, 21 Dec 2026 19:07:29 +0000
+Date: Wed, 23 Dec 2026 20:39:51 +0000
 Origin: PlasmaPods
 Suite: plasmapods
 MD5Sum:
- 95e8d4d2b3b5aef6b871f9b0b8b17848             1868 Packages
- 481554c466a60ab8ee639e45dcebb7d6              833 Packages.gz
+ 469cbccf2e7d5df168e13710999f6e30             1868 Packages
+ 4b6705a4163aaf9eef6b92065f58b237              834 Packages.gz
 SHA1:
- 7c5edd4240185cf53bd326dbe47efbada982cc2d             1868 Packages
- abc0caa4cc548923b5d9bfff687bc6549c82f82f              833 Packages.gz
+ 93fe472ffab301df9f779d9ef397638326e15b80             1868 Packages
+ 07b7b04306258ce270fec3d2a83ceea569d50bf4              834 Packages.gz
 SHA256:
- 208c314b43e3d27f36928e5ddb3bf695a6ee730808e8d57a1bab3a470e8e743f             1868 Packages
- 879631055b08c6ec589c681fdd5bfb218754b2960781a3accd5ea52ba70089b8              833 Packages.gz
+ 2d8ddf1f85365c1ba0b768ff4d535b46eb42ec6a1fc1b4687658353920b26ffc             1868 Packages
+ f48214f9df901d4d0b2f480220cd9caf0531e145d789ebe089a0f78302ce9ad8              834 Packages.gz
 SHA512:
- bc5333fef7f75894f7a0e0e45ae71375c7e8c3d1ad1f98f3424ea0030c86fa3793bf0e9c96f9722a728b5bd79bdf8cae64329ce8f16e536efa640001aaa7fb0e             1868 Packages
- 5113753cb8b9841a95b9d260131112832a255774a92c287b94fb9fad61ce2083c9c725bc34b5ec70b5b13cc74e78decb6d8a8d116bf441e34b3e2a21c2079738              833 Packages.gz
+ 55a725e65ca44eaca5d104a14c4ab4d4efdc1eebdbaf71020bda138dd28070177c00ab9196724eba63274e570903ed62edd7774660076b5f976a7edcf849c71c             1868 Packages
+ 07893f86fe43ef8372d472f291add5522cacacd47307b71e3211f5bf9f8233c4e4584921046e52879383fdb6aa803fb3ad1266f6e4f4103e78733ac4b2a8e4e4              834 Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQGzBAEBCgAdFiEEA3t4L56LPjMY6InCgTSOpAEEAjkFAmspePEACgkQgTSOpAEE
-AjlbnQv9HaBgBR/7Ui9I6XIjHXJuvQJe3oAnWgesCISS+xFhDvwmCbwB5HOdCs0A
-5RDra/k9WYvB2kWxk+xNXbXnVK92HDpR1FSINbK1MXjxZMWOhs773yIuQlsQRpzb
-qgN3GPqxx6V+Q5ue/WpacDqzmsZRZ0p1aYf2OkDYAzVUxgQVMFMzGCq+vRiqlqu6
-aOBAla5qcoiIRDJ2ddRj+mxdutfYHTjV4/dSwlo8z/eD22ahhJzc7R2Y8ka4bKcs
-3N8LCtimyXwTNk2pg48trB2Jy6AmZguCAticHVAYoYjo3tZJtzUjIWC8yhk8JbQk
-zLYvNBw2BaZskwet6ra8DmQ5Fzb3WfTzLW3a9fYFmMt3o+/Q8+QdWGbeIulsYnUg
-llYR13XOUxwGGZigtiKLQAUg5vbHpMjsil8SsstiscDf/lb2JXCCn/IccXfTwQI6
-goqq0lZ62Eg6Obj0i4Kk99QOvGLkLejgFBnfTLqQundVaKLLrKK5fBYdToNdm0LN
-cZtPtudv
-=TzvP
+iQGzBAEBCgAdFiEEA3t4L56LPjMY6InCgTSOpAEEAjkFAmssMZcACgkQgTSOpAEE
+Ajn7WgwAhnpNsmebTTmMqOb1HvugD03AlEsPkLxsZs5T6cE1BDWk77OamYqJpjJM
+3vn5VclCziHbcgZgu7qCoIVdhtnf6VdJ87LEZ9SujJhLNX1q0r/YTWALV/uD5Y6L
+OFef0zzFTaWSqA2EIUGSsffnqFz+Qz8nEluWX4cg30PQux/uxz7DZ2tFCXEM0KRV
+bvBw0UXTr3quq3gQUGvN9m8jZT0u1Y5NHjyGRandsakbvxaGycK2nU67Yus01cgf
+qVe/BO6gpDM5WUnxPvdrPzAKeh7P0PLNN6iYViRjoNyblWDXso1LqljwXx86iaqZ
+GBw0Wf5arimALZ/LeW+RL4G2oV3sGVerZp64p+4gHQuVwhCEYr5+oc0yfg7xGGbS
+tWU1ZsuXKQoTyCjnUEAEzIMCfiCaDNlm/DZk0A4d1LZBoYSNF7lWXL7Wh8A83ysC
+FyNq2kn+F06Zf//2xSCvukAqwQwyxF86QSyzguGoOW6gHh+1QphjlK3HXee9hX7v
+pixyaHl9
+=v+4u
 -----END PGP SIGNATURE-----
