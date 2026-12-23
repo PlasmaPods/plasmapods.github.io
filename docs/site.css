@@ -335,16 +335,19 @@ pre code { user-select: all }
 }
 .outside span + span { left: auto; right: 0; transform: rotate(180deg) scaleY(var(--outside)) }
 
-#settings { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center }
-#settings > img {
-  width: min(100%, 25rem);
+#settings, #battery-history { align-items: center }
+#settings > img, #battery-history img {
+  display: block;
+  width: 100%;
   height: auto;
-  justify-self: center;
   border: 1px solid light-dark(#202326, #2b323d);
   border-radius: 1rem;
 }
+#settings > img { max-width: 25rem; justify-self: center }
 #settings h3 { margin-top: 1.5rem; font-size: 1.15rem; letter-spacing: -.02em }
 #settings h3 + p { margin-top: .35rem; font-size: 1rem; max-width: 32rem }
+#battery-history figure { margin: 0 }
+#battery-history figcaption { margin-top: .75rem; text-align: center; color: var(--muted); font-size: .9rem }
 
 #compatibility { padding-block: var(--section) }
 #compatibility > p { max-width: 42rem; margin-block: 1.5rem .75rem }
@@ -474,7 +477,7 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   .right span { top: -27%; right: auto; left: 68% }
   h1 { font-size: clamp(2.85rem, 10.6vw, 4rem); margin-top: .85rem }
   .intro > p:first-of-type { max-width: 26rem; margin-block: 1.15rem 1.5rem }
-  .split, #settings { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem }
+  .split { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem }
   #settings > img { order: 1 }
   #compatibility { max-width: 38rem }
   /* The panel fills the screen, so the waves move into a strip above it. */
