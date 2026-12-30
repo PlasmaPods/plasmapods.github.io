@@ -1,6 +1,6 @@
 ---
 name: PlasmaPods
-description: AirPods controls for KDE Plasma, with a stereo signal and paired battery readings.
+description: AirPods controls for KDE Plasma, with a working panel demo on the Mountain wallpaper.
 colors:
   accent: "#0668b3"
   accent-dark: "#70c4ff"
@@ -11,6 +11,10 @@ colors:
   selected: "rgb(67 180 255 / 20%)"
   green: "#108457"
   green-dark: "#63dea7"
+  sky: "#e4f2f5"
+  sky-dark: "#121e2d"
+  sky-text: "#304857"
+  sky-text-dark: "#d2e0eb"
   ground: "#f8fafc"
   ground-dark: "#0a0c10"
   ink: "#101926"
@@ -27,13 +31,13 @@ colors:
 typography:
   display:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "clamp(3.3rem, 6.35vw, 6rem)"
+    fontSize: "clamp(3.3rem, 1.2rem + 4.9vw, 5.5rem)"
     fontWeight: 800
-    lineHeight: 1.035
+    lineHeight: 1.03
     letterSpacing: "-.04em"
   headline:
     fontFamily: "Manrope, system-ui, sans-serif"
-    fontSize: "clamp(2.1rem, 3.45vw, 3rem)"
+    fontSize: "clamp(2rem, 1.25rem + 1.9vw, 2.85rem)"
     fontWeight: 750
     lineHeight: 1.1
     letterSpacing: "-.04em"
@@ -61,7 +65,7 @@ rounded:
   control: ".6rem"
   action: ".7rem"
   panel: "1rem"
-  reading: "2em"
+  command: ".75rem"
 spacing:
   xs: ".5rem"
   sm: ".8rem"
@@ -78,38 +82,23 @@ components:
   button-primary-dark:
     backgroundColor: "{colors.action-dark}"
     textColor: "{colors.on-action-dark}"
-  button-secondary:
-    backgroundColor: "{colors.panel}"
+  watch:
     textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.action}"
-    padding: "0 1.35rem"
-  button-secondary-dark:
-    backgroundColor: "{colors.panel-dark}"
-    textColor: "{colors.ink-dark}"
-  button-secondary-hover:
-    backgroundColor: "{colors.hover}"
-  button-secondary-dark-hover:
-    backgroundColor: "{colors.hover-dark}"
   button-icon:
     size: "44px"
     textColor: "{colors.muted}"
     rounded: "{rounded.control}"
   navigation:
     textColor: "{colors.muted}"
-  reading:
+  command:
     backgroundColor: "{colors.panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.reading}"
-    padding: ".38em .85em"
-  installer:
-    backgroundColor: "{colors.panel}"
-    rounded: "{rounded.panel}"
-    padding: "0 1.5rem"
+    rounded: "{rounded.command}"
+    padding: ".8rem 1.25rem"
   widget:
     backgroundColor: "{colors.panel}"
     rounded: "{rounded.panel}"
-    padding: "1.4rem 1.45rem .85rem"
+    padding: "1.2rem 1.25rem .95rem"
   noise-mode:
     backgroundColor: "{colors.hover}"
     rounded: "{rounded.control}"
@@ -128,15 +117,13 @@ components:
 
 ## Overview
 
-**Creative North Star: "Stereo signal display"**
-
-White earbuds sit over a dotted blue waveform. Each ear has its own battery reading. The dots fade before they reach the type, leaving room for a bold, centered headline.
+The first screen shows a working simulation against KDE’s Mountain wallpaper. The title and actions sit in the open sky. The widget shows separate readings for each earbud and the case.
 
 The desktop widget sets the scale for controls. Labels, readings and switches sit close together inside a panel. Around it, generous space separates short explanations.
 
 **Key Characteristics:**
 
-- Paired earbuds with compact left and right readings
+- Three charge gauges using the widget’s own illustrations
 - Blue controls and green status indicators
 - Quiet surfaces with fine dividing lines
 
@@ -152,30 +139,29 @@ Follow the system theme. A manual choice overrides it across tabs until the visi
 
 ## Typography
 
-Use the local variable Manrope for headings, copy and controls. Balance the tightly spaced headings. Give body text a looser rhythm and keep introductory copy within 28em on desktop. Set commands in monospace and allow long paths to wrap.
+Use the local variable Manrope for headings, copy and controls. Balance the tightly spaced headings. Give body text a looser rhythm and keep introductory copy within 24em on desktop. Set commands in monospace and allow long paths to wrap.
 
 **The readings rule.** Use tabular figures for battery and volume values so the digits line up as numbers change.
 
 ## Layout
 
-Center content within 69rem and the installer within 57rem. Give the header more room (82rem). Center the demo between two waves that span the page. Divide explanatory sections into two columns with a 10% gap, narrowing to 5% at 66rem. Separate sections with space and keep lines for table rows, disclosures and the footer.
+Align the header, introduction and installer within 69rem. Keep the widget within 25rem. Crop both wallpaper variants at 54% vertically so the summit stays below the text. Leave room for the requirements to wrap. Use two columns for settings and battery history with a 10% gap, narrowing to 5% at 66rem.
 
-At 52rem and below, move the paired earbuds above the title, put navigation on its own row and stack sections within 38rem. The demo waves become a strip above the widget. At 36rem tighten the actions and installer. At 27rem reduce widget padding while keeping the four modes together.
+At 54rem and below, put navigation on its own row and stack the widget below the actions, overlapping the foothills. Limit subsequent sections to 38rem. At a widget container width of 23rem, reduce the padding. At 19rem, use two rows of listening modes.
 
 ## Elevation & Depth
 
-Use a thin edge (1px) to separate panels from the ground. Soft shadows belong to the earbuds and switch thumb. A dark scrim isolates the video dialog.
+Use a soft shadow under the light widget and a 1px inset edge in the dark theme. Use a fine border around the command and a dark scrim behind the video dialog.
 
 ## Shapes
 
-Round panels more than buttons. Reserve capsules for compact readings and switches. Use circular gauges for charge and round caps on line icons.
+Round panels more than buttons. Use circular gauges for charge and round caps on line icons.
 
 ## Components
 
-- **Waveform.** When a mouse approaches an earbud, tilt and tint the dotted wave on that side. Use the same 160ms easing as the controls. Keep the earbuds and readings fixed. Leave both waves still for touch, keyboard and reduced motion.
-- **Outside sound.** The waves beside the demo widget grow and flatten with the selected listening mode and the ambient noise slider. The height is an illustration, so describe it as rough. Take 450ms to change. With reduced motion, jump to the new height.
+- **Waveform.** The small signal next to Noise control illustrates how much outside sound the selected mode lets through. It follows the ambient noise slider in Adaptive. Allow 320ms to change height and skip the transition with reduced motion.
 - **Compatibility table.** One row per model with the same controls. Mark support with a blue check and a missing control with a short dash. Name both for screen readers.
-- **Navigation and actions.** Keep text links visible on phones. Pair the filled install action with a bordered demo link. Icon buttons have a 44px minimum target and an accessible name.
+- **Navigation and actions.** Keep text links visible on phones. Pair the filled install action with a plain video link. Icon buttons have a 44px minimum target and an accessible name.
 - **Installer.** Native radios switch instructions in place. Underline the active method. Copy only the command, show a green check for two seconds and announce the result. If copying fails, select the text for manual copying.
 - **Widget.** Label the readings as simulated. Pair each gauge with a percentage and device name. Mark the selected mode with a blue inset stroke and heavier type. Show the ambient noise slider only in Adaptive mode.
 - **Details and video.** A chevron turns while a native disclosure opens over 220ms. The video dialog fades in from 97% scale and closes with Escape, the close button or a click outside. Keep playback controls, a text description and a close button in the video dialog.

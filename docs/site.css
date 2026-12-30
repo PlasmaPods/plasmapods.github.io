@@ -17,6 +17,11 @@
   --hover: light-dark(#e9f1fb, #1d242e);
   --edge: light-dark(#d3dae4, #2b323d);
   --green: light-dark(#108457, #63dea7);
+  --sky: light-dark(#e4f2f5, #121e2d);
+  --wallpaper: url(assets/mountain.webp);
+  --widget-shadow: 0 1.25rem 3rem #061d3230, 0 .25rem .75rem #061d3214;
+  --widget-edge: inset 0 0 0 1px #526170;
+  --widget-elevation: var(--widget-shadow);
   --ease: 160ms cubic-bezier(.2, 0, 0, 1);
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   font: 500 100%/1.6 Manrope, system-ui, sans-serif;
@@ -26,12 +31,27 @@
   background: var(--ground);
   scrollbar-color: var(--muted) var(--ground);
   accent-color: var(--accent);
-  --section: clamp(3.25rem, 5.5vw, 5.5rem);
+  --section: clamp(2.75rem, 1rem + 4vw, 5rem);
 }
-:root:has(meta[name="color-scheme"][content="dark"]) { color-scheme: dark }
-:root:has(meta[name="color-scheme"][content="light"]) { color-scheme: light }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wallpaper: url(assets/mountain-dark.webp);
+    --widget-elevation: var(--widget-edge);
+  }
+}
+:root:has(meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --wallpaper: url(assets/mountain-dark.webp);
+  --widget-elevation: var(--widget-edge);
+}
+:root:has(meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --wallpaper: url(assets/mountain.webp);
+  --widget-elevation: var(--widget-shadow);
+}
 @supports not (color: light-dark(black, white)) {
   :root {
+    --sky: #e4f2f5;
     --ground: #f8fafc;
     --ink: #101926;
     --muted: #49586c;
@@ -45,6 +65,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
+      --sky: #121e2d;
       --ground: #0a0c10;
       --ink: #f7f9fc;
       --muted: #aab3c2;
@@ -97,15 +118,12 @@ p { text-wrap: pretty; color: var(--muted) }
 .skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: var(--panel); z-index: 2 }
 .skip:focus { top: 1rem }
 
-header, nav, nav a, .brand, .actions, .button, footer, .methods, .methods fieldset, .methods label {
+header .wrap, nav, nav a, .brand, .github, .actions, .button, .watch, footer, .install-heading, .methods fieldset, .methods label {
   display: flex;
   align-items: center;
 }
-header.wrap {
-  width: min(90%, 82rem);
-  min-height: 5rem;
-  gap: 1rem;
-}
+header, #overview { background-color: var(--sky) }
+header .wrap { min-height: 5.25rem; gap: 1.15rem; flex-wrap: wrap }
 .brand {
   width: fit-content;
   min-height: 44px;
@@ -115,10 +133,9 @@ header.wrap {
   letter-spacing: -.04em;
 }
 .brand img { margin-right: .55rem }
-nav { gap: clamp(1.25rem, 2.6vw, 2.5rem); color: var(--muted) }
+nav { flex-wrap: wrap; gap: clamp(1.25rem, 2.6vw, 2.5rem); color: var(--muted) }
 nav a { min-height: 44px; font-size: .925rem; font-weight: 600; gap: .22rem }
-nav a svg, .installer a svg, main section > a svg, .split a svg { width: 1em; height: 1em; stroke-width: 2 }
-.theme { color: var(--muted) }
+nav a svg, .installer a svg, main section > a svg, .split a svg, .install-heading svg { width: 1em; height: 1em; stroke-width: 2 }
 .theme svg, .command button svg { grid-area: 1 / 1 }
 .command .copied svg:last-child { color: var(--green); stroke-width: 2.4 }
 .command button:not(.copied) svg:last-child, .command .copied svg:first-child,
@@ -127,129 +144,53 @@ nav a svg, .installer a svg, main section > a svg, .split a svg { width: 1em; he
   scale: .25;
   filter: blur(4px);
 }
-.button {
-  gap: .6rem;
-  padding: 0 1.35rem;
-  min-height: 3.25rem;
-  justify-content: center;
-  font-weight: 730;
-  border-radius: .7rem;
-  background: var(--panel);
-  border: 1px solid var(--edge);
-}
-.github { min-height: 44px; padding: 0 1rem; font-size: .92rem; border-radius: .6rem }
-.github svg { width: 1.2rem; height: 1.2rem }
+.github { gap: .5rem; min-height: 44px; font-size: .95rem; font-weight: 720 }
+.github svg { width: 1.25rem; height: 1.25rem }
 
-#overview {
-  display: grid;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-block: clamp(5rem, 8vw, 8rem) clamp(4rem, 6vw, 6rem);
-}
-.intro { text-align: center; padding-inline: 1rem }
-h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 800 }
-.intro > p:first-of-type {
-  max-width: 28em;
-  margin: 1.5rem auto 1.95rem;
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  line-height: 1.55;
-  text-wrap: balance;
-}
-.actions { flex-wrap: wrap; justify-content: center; gap: .8rem }
-.primary { background: var(--action); color: var(--on-action); border-color: transparent }
-.primary svg { stroke-width: 2.1 }
-.actions a:last-child svg, .watch svg { width: 1.05em }
-.requirements { margin-top: 1rem; font-size: .84rem; font-weight: 600 }
-.requirements a { text-decoration: underline }
-
-.stereo {
+#overview { position: relative; isolation: isolate }
+/* Leave open sky above the ridge, even when the introduction wraps. */
+.intro::before {
+  content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
-  pointer-events: none;
-  width: min(100%, 108rem);
-  margin-inline: auto;
+  inset: auto 0 0;
+  height: 32rem;
+  /* The summit is 54% down both source images. Keep it at the same height when cropping. */
+  background: var(--wallpaper) center 54% / cover no-repeat;
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 12%) 28%, rgb(0 0 0 / 34%) 46%, black 60%);
 }
-.signal {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
+#overview .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(46%, 25rem);
+  gap: 5%;
+  padding-block: clamp(2rem, 1rem + 2.5vw, 3.5rem) 4rem;
 }
-.signal + .signal { left: auto; right: 0; scale: -1 }
-.signal span {
-  position: absolute;
-  inset: 0;
-  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
-  transform-origin: left center;
+.intro { padding-block: 2rem 13rem }
+h1 { font-size: clamp(3.3rem, 1.2rem + 4.9vw, 5.5rem); line-height: 1.03; font-weight: 800 }
+.intro > p:first-of-type {
+  max-width: 24em;
+  text-wrap: balance;
+  margin-block: 1.45rem 1.75rem;
+  font-size: clamp(1.05rem, .85rem + .48vw, 1.25rem);
+  line-height: 1.55;
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .signal span { transition: transform var(--ease) }
-  @supports (mask-image: url(assets/signal.svg)) {
-    .signal span::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      mask: url(assets/signal.svg) center / 100% 100% no-repeat;
-      background: radial-gradient(ellipse at 30% 42%, light-dark(#0870cf, #b4f4ff), transparent 62%);
-      opacity: 0;
-      transition: opacity var(--ease);
-    }
-    .signal.active span::after { opacity: 1 }
-  }
-}
-.ear {
-  position: absolute;
-  width: 16.8%;
-  aspect-ratio: 7/10;
-  filter: drop-shadow(0 1.25rem 1.2rem light-dark(#10294825, #0005));
-  z-index: 1;
-}
-.ear img { position: absolute; width: 216%; height: auto }
-.ear.left { top: 18%; left: 8% }
-.ear.right { bottom: 17%; right: 8% }
-/* Both ears share a transparent image. Separate them in the gap between the tips. */
-.ear.left img {
-  top: -8%;
-  left: -10%;
-  clip-path: polygon(0 0, 56% 0, 56% 34%, 37% 56%, 37% 73%, 0 73%);
-}
-.ear.right img {
-  top: -44%;
-  right: -10%;
-  clip-path: polygon(56% 0, 100% 0, 100% 100%, 37% 100%, 37% 56%, 56% 34%);
-}
-.ear span {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: .55em;
-  padding: .38em .85em;
-  border: 1px solid var(--edge);
-  border-radius: 2em;
-  background: var(--panel);
-  font-size: clamp(.8rem, 1.1vw, 1rem);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.ear svg { width: 1.55em; height: 1em; color: var(--green) }
-.left span { bottom: 8%; left: 70% }
-.right span { top: -8%; right: 65% }
+.intro p, header nav, .theme { color: light-dark(#304857, #d2e0eb) }
+.actions { flex-wrap: wrap; gap: .75rem 1.65rem; font-weight: 730 }
+.button, .watch { gap: .6rem; min-height: 3.25rem; justify-content: center }
+.primary { padding-inline: 1.35rem; border-radius: .7rem; background: var(--action); color: var(--on-action) }
+.primary svg { stroke-width: 2.1 }
+.watch svg { width: 1.1em }
+.intro .requirements { margin-top: 1rem; font-size: .88rem; font-weight: 600; color: var(--ink) }
+.requirements a, footer p a, #install > p a { text-decoration: underline }
+#demo { scroll-margin-block: 1.5rem; container-type: inline-size }
 
-#install { max-width: 57rem; scroll-margin-top: 2rem; margin-bottom: clamp(1rem, 2.5vw, 2.5rem) }
-.installer {
-  border-radius: 1rem;
-  border: 1px solid var(--edge);
-  background: var(--panel);
-  font-size: .95rem;
-  padding-inline: 1.5rem;
-}
-.methods {
-  color: var(--muted);
-  border-bottom: 1px solid var(--edge);
-  justify-content: space-between;
-}
-.methods fieldset { gap: 1.6rem; padding: 0; margin: 0; border: 0; min-inline-size: 0 }
+#install { padding-block: var(--section) }
+.install-heading { flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem }
+.install-heading a { padding-block: .6rem; font-size: .95rem }
+#install > p { margin-block: .85rem 1rem }
+.installer { font-size: .95rem }
+.methods { color: var(--muted); border-bottom: 1px solid var(--edge) }
+.methods fieldset { flex-wrap: wrap; gap: .25rem 1.6rem; padding: 0; margin: 0; border: 0; min-inline-size: 0 }
 .methods label {
   position: relative;
   gap: .5rem;
@@ -261,17 +202,16 @@ h1 { font-size: clamp(3.3rem, 6.35vw, 6rem); line-height: 1.035; font-weight: 80
 .methods input, .modes input { position: absolute; margin: 0; opacity: 0; inset: 0; width: 100%; height: 100% }
 .methods label:has(:checked) { color: var(--accent); border-color: currentColor }
 .methods label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px }
-.methods a { font-size: .85rem; padding-block: .7rem }
 .installer:has([value="store"]:checked) .terminal,
 .installer:has([value="terminal"]:checked) .store { display: none }
 .installer p { font-size: .9rem; margin-bottom: 1rem }
-.installer :is(ol, p) a, main section > a, .split a { color: var(--accent); font-weight: 650 }
+.installer :is(ol, p) a, main section > a, .split a, .install-heading a, #install > p a { color: var(--accent); font-weight: 650 }
 :is(.installer, .split) :is(p, li) a { text-decoration: underline }
 ol { padding-left: 1.45rem; margin-block: 1.25rem }
 ol li + li { margin-top: .5rem }
 ol li { padding-left: .3rem }
 ol li::marker { color: var(--muted) }
-.command { display: flex; align-items: start; gap: .65rem; padding-block: 1rem }
+.command { display: flex; align-items: start; gap: .65rem; padding: .8rem 1.25rem; margin-block: 1.35rem 1rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .75rem }
 .command::before { content: "$"; color: var(--accent); font: 600 1rem/44px monospace }
 pre {
   flex: 1;
@@ -285,7 +225,7 @@ pre {
 pre code { user-select: all }
 :is(pre, code) { font-size-adjust: none }
 .command button { color: var(--muted) }
-.terminal details { border-top: 1px solid var(--edge); border-bottom: 0 }
+.terminal details { border-top: 1px solid var(--edge) }
 .terminal summary { min-height: 3.1rem; padding-block: .55rem; font-size: .94rem }
 .split {
   display: grid;
@@ -293,54 +233,18 @@ pre code { user-select: all }
   gap: 10%;
   padding-block: var(--section);
 }
-.split > div > h2, .lead h2 { font-size: clamp(2.1rem, 3.45vw, 3rem) }
+.split > div > h2, .lead h2, .install-heading h2 { font-size: clamp(2rem, 1.25rem + 1.9vw, 2.85rem) }
 .split > div > h2 + p { margin-block: 1.3rem }
 .split > div > p { font-size: 1.05rem }
 .split > div strong { color: var(--ink) }
 .lead { max-width: 34rem; font-size: 1.05rem }
 .lead h2 + p { margin-top: 1rem }
-#demo .lead p { text-wrap: balance }
-#demo #widget { width: min(92%, 26rem) }
-
-#demo {
-  /* Share of outside sound that reaches the ear. An illustration, not a measurement. */
-  --outside: .5;
-  display: grid;
-  justify-items: center;
-  gap: 2.25rem;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  padding-block: var(--section);
-}
-#demo:has([value="transparency"]:checked) { --outside: 1 }
-#demo:has([value="adaptive"]:checked) { --outside: calc(.12 + var(--ambient, .58) * .7) }
-#demo:has([value="anc"]:checked) { --outside: .05 }
-#demo .lead { padding-inline: 1rem; text-align: center }
-.watch { width: fit-content; margin: 1.5rem auto 0 }
-.outside {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: min(100%, 108rem);
-  margin-inline: auto;
-  pointer-events: none;
-}
-.outside span {
-  position: absolute;
-  inset: 24% auto 14% 0;
-  width: 50%;
-  background: url(assets/signal.svg) left center / 100% 100% no-repeat;
-  transform: scaleY(var(--outside));
-}
-.outside span + span { left: auto; right: 0; transform: rotate(180deg) scaleY(var(--outside)) }
 
 #settings, #battery-history { align-items: center }
 #settings > img, #battery-history img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid light-dark(#202326, #2b323d);
   border-radius: 1rem;
 }
 #settings > img { max-width: 25rem; justify-self: center }
@@ -351,16 +255,17 @@ pre code { user-select: all }
 
 #compatibility { padding-block: var(--section) }
 #compatibility > p { max-width: 42rem; margin-block: 1.5rem .75rem }
-table { width: 100%; margin-top: 2rem; border-collapse: collapse; line-height: 1.3 }
+.models { overflow: auto; margin-block-start: 2rem }
+table { width: 100%; min-width: 23rem; border-spacing: 0; line-height: 1.3 }
 th, td { padding: .55rem .5rem; border-bottom: 1px solid var(--edge) }
 thead th { vertical-align: bottom; color: var(--muted); font-size: .9rem; font-weight: 650 }
 thead th:not(:first-child) { width: 16% }
-th:first-child { padding-left: 0; text-align: left }
+th:first-child { padding-left: 0; text-align: left; position: sticky; inset-inline-start: 0; background: var(--ground) }
 tbody th { font-weight: 700 }
 tbody img { width: 28px; height: 34px; margin-right: 1rem; vertical-align: middle }
 td { text-align: center }
 td svg { color: var(--accent); stroke-width: 2.6 }
-td span { display: inline-block; width: .7rem; height: 2px; vertical-align: middle; background: var(--muted); opacity: .6 }
+td span { display: inline-block; width: .7rem; vertical-align: middle; border-top: 2px solid var(--muted) }
 details { border-bottom: 1px solid var(--edge) }
 summary { display: flex; align-items: center; gap: 1.15rem; padding-block: 1.2rem; font-size: 1.15rem; font-weight: 700 }
 summary::-webkit-details-marker { display: none }
@@ -378,7 +283,7 @@ details[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem 
 details p:last-child { padding-bottom: 1.5rem }
 .instructions p + p { margin-top: 1rem }
 .instructions summary { font-size: 1.05rem }
-.instructions .command { margin-block: 1rem; padding: .75rem; background: var(--panel); border: 1px solid var(--edge); border-radius: .75rem }
+.instructions .command { padding: .75rem }
 .instructions .command::before { display: none }
 footer { justify-content: space-between; gap: 2rem; padding-block: 2.7rem 3.5rem; border-top: 1px solid var(--edge) }
 footer .brand { font-size: 1.15rem }
@@ -396,7 +301,7 @@ dialog {
 dialog::backdrop { background: rgb(0 8 18 / 80%) }
 dialog > div { display: flex; align-items: center; justify-content: space-between }
 dialog h2 { font-size: 1.1rem }
-dialog video { display: block; width: 100%; max-height: 62svh }
+dialog video { display: block; width: 100%; height: auto; max-height: 62svh }
 dialog p { margin-top: .6rem; font-size: .9rem }
 [role="status"]:not(:empty) {
   position: fixed;
@@ -412,14 +317,13 @@ dialog p { margin-top: .6rem; font-size: .9rem }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  nav a:hover, summary:hover, .methods label:hover, .requirements a:hover, .methods a:hover { color: var(--ink) }
-  main section > a:hover, .split a:hover, .installer a:hover { text-decoration: underline }
+  nav a:hover, summary:hover, .methods label:hover, .requirements a:hover { color: var(--ink) }
+  .github:hover, .watch:hover, .install-heading a:hover, main section > a:hover, .split a:hover, .installer a:hover { text-decoration: underline }
   button:hover, .button:hover { background-color: var(--hover) }
   .primary:hover { background-color: color-mix(in srgb, var(--action), var(--ink) 18%) }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; scroll-behavior: smooth }
-  .outside span { transition: transform 450ms var(--ease-out) }
   summary::after { transition: transform var(--ease), margin var(--ease) }
   @supports (interpolate-size: allow-keywords) {
     details::details-content {
@@ -448,78 +352,64 @@ dialog p { margin-top: .6rem; font-size: .9rem }
   /* Cancel transitions that started before the preference changed. */
   *, *::before, *::after { transition: none }
 }
-@media (min-width: 108rem) {
-  .stereo { mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent) }
-}
 @media (max-width: 66rem) {
-  .ear.left { left: 5% }
-  .ear.right { right: 5% }
-  .intro > p:first-of-type { max-width: 48vw }
-  .split { gap: 5% }
-  .left span { bottom: -16%; left: 35% }
-  .right span { top: -19%; right: 35% }
-}
-@media (max-width: 52rem) {
   .wrap { width: 92% }
-  header.wrap { flex-wrap: wrap; padding-top: .75rem; gap: .5rem; width: 92% }
-  header nav { order: 1; width: 100%; justify-content: space-between; gap: .5rem }
+  #overview .wrap { gap: 4% }
+  .intro { padding-top: 1rem }
+  .actions { column-gap: 1rem }
+  .split { gap: 5% }
+}
+@media (max-width: 54rem) {
+  header .wrap { padding-top: .75rem; gap: .2rem .75rem; reading-flow: flex-visual }
+  header nav { order: 1; width: 100%; justify-content: space-between; gap: .25rem .75rem }
   .brand { font-size: 1.16rem }
   .brand img { width: 34px; height: auto; margin-right: .4rem }
-  .github { padding-inline: .75rem; gap: .4rem }
-  #overview { padding-block: 1rem 2.5rem }
-  .stereo { position: relative; width: 100%; height: clamp(11rem, 41vw, 15rem) }
-  .signal { width: 55% }
-  .ear { width: clamp(5.5rem, 21vw, 8rem) }
-  .ear.left { top: 4%; left: auto; right: 54% }
-  .ear.right { bottom: 6%; right: auto; left: 54% }
-  .ear span { font-size: .75rem; gap: .35em; padding-inline: .6em }
-  .left span { bottom: -8%; left: auto; right: 78% }
-  .right span { top: -27%; right: auto; left: 68% }
-  h1 { font-size: clamp(2.85rem, 10.6vw, 4rem); margin-top: .85rem }
-  .intro > p:first-of-type { max-width: 26rem; margin-block: 1.15rem 1.5rem }
-  .split { grid-template-columns: 1fr; gap: 2rem; max-width: 38rem }
+  #overview .wrap { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 1.65rem 0 }
+  /* Let the panel overlap the foothills without hiding the summit. */
+  .intro {
+    position: relative;
+    text-align: center;
+    padding: 0 4% clamp(7.5rem, 25vw, 12rem);
+  }
+  .intro::before { bottom: -2.5rem; height: clamp(15rem, 52vw, 24rem) }
+  h1 { font-size: clamp(2.9rem, 1.4rem + 6.8vw, 4.25rem) }
+  .intro > p:first-of-type { margin: 1.15rem auto 1.4rem; max-width: 27em }
+  .actions { justify-content: center }
+  #demo { padding-inline: 4%; background: linear-gradient(transparent 2.5rem, var(--ground) 2.5rem) }
+  #widget { max-width: 25rem; margin-inline: auto }
+  #install, #compatibility, .split, footer { max-width: 38rem }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 2rem }
   #settings > img { order: 1 }
-  #compatibility { max-width: 38rem }
-  /* The panel fills the screen, so the waves move into a strip above it. */
-  #demo { gap: 1.5rem }
-  .outside { position: relative; height: clamp(7rem, 24vw, 10rem) }
-  .outside span { inset-block: 0; width: 58% }
-  footer { flex-direction: column; align-items: start; gap: 1rem; max-width: 38rem }
+  footer { flex-direction: column; align-items: start; gap: 1rem }
 }
 @media (max-width: 36rem) {
-  .actions { gap: .6rem }
-  .actions .button { font-size: .88rem; padding-inline: .8rem; min-height: 3rem; gap: .42rem }
-  .requirements { font-size: .78rem }
-  .installer { padding-inline: 1rem }
+  .actions { gap: .5rem 1rem; font-size: .92rem }
+  .actions .button, .watch { min-height: 3rem; gap: .45rem }
+  .primary { padding-inline: 1rem }
+  .intro .requirements { font-size: .81rem }
   th, td { padding-inline: .2rem }
-  thead th { font-size: .75rem }
+  thead th { font-size: .8rem }
   tbody th { font-size: .92rem }
   tbody img { margin-right: .55rem }
-  .methods { flex-wrap: wrap; gap: .6rem; font-size: .88rem }
-  .methods fieldset { gap: 1rem }
-  .methods a { font-size: .8rem }
-  .methods label { gap: .25rem }
-  .command { gap: .35rem; padding-block: .7rem }
+  .command { gap: .35rem; padding: .65rem .75rem }
   pre { font-size: .87rem }
-  footer nav { flex-wrap: wrap; gap: 1rem }
+  footer nav { gap: 1rem }
 }
-@media (max-width: 26rem) {
-  .methods label svg { display: none }
-  .methods fieldset { gap: .85rem }
-  nav a { font-size: .84rem }
+@media (max-width: 27rem) {
+  nav a { font-size: .86rem }
   tbody img { display: none }
-}
-@media (max-width: 23rem) {
-  .actions .button { padding-inline: .45rem; font-size: .78rem }
-  .github { padding-inline: .5rem; font-size: .86rem }
-  .brand { font-size: 1rem }
-  .methods, .methods a { font-size: .77rem }
-  .actions { gap: .4rem }
-  .left span { right: 65%; bottom: -14% }
-  .right span { left: 55%; top: -26% }
-  .requirements { font-size: .75rem }
+  table { min-width: 18rem }
+  .control-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .command::before { display: none }
 }
+@media (max-width: 23rem) {
+  .actions { gap: .5rem; font-size: .86rem }
+  .primary { padding-inline: .6rem }
+  .brand { font-size: 1rem }
+  .github { font-size: .86rem }
+  .intro .requirements { font-size: .78rem }
+}
 @media (forced-colors: active) {
+  .intro::before { display: none }
   .methods label:has(:checked) { border-color: Highlight }
 }

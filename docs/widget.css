@@ -1,12 +1,10 @@
 #widget {
   --charge: var(--green);
   --track: var(--edge);
-  width: min(100%, 26rem);
-  min-width: 0;
-  justify-self: center;
-  padding: 1.4rem 1.45rem .85rem;
+  --outside: .5;
+  padding: 1.2rem 1.25rem .95rem;
   border-radius: 1rem;
-  border: 1px solid var(--edge);
+  box-shadow: var(--widget-elevation);
   background: var(--panel);
   font-variant-numeric: tabular-nums;
 }
@@ -15,7 +13,7 @@
   align-items: center;
 }
 .device { justify-content: space-between }
-.device h3 { font-size: 1.35rem; letter-spacing: -.025em }
+.device h2 { font-size: 1.35rem; letter-spacing: -.025em }
 .device p {
   display: flex;
   align-items: center;
@@ -29,7 +27,7 @@
 .batteries {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 1.1rem -.4rem 1.5rem;
+  margin: 1rem -.4rem 1rem;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -44,7 +42,7 @@
   line-height: 1.45;
 }
 .batteries svg { position: absolute; width: .94em; margin-left: .1em; margin-top: .05em; color: var(--charge) }
-.ring { width: 80%; aspect-ratio: 1; position: relative; margin-inline: auto; display: grid; place-items: center }
+.ring { width: 72%; aspect-ratio: 1; position: relative; margin-inline: auto; display: grid; place-items: center }
 .ring::before {
   content: "";
   position: absolute;
@@ -57,7 +55,14 @@
 .ring .right { transform: scaleX(-1) }
 
 #widget fieldset { min-inline-size: 0; padding: 0 0 .25rem; border: 0; border-bottom: 1px solid var(--edge); margin: 0 0 .5rem }
-#widget legend { padding: 0; font-size: .95rem; font-weight: 750 }
+#widget legend { width: 100%; padding: 0; font-size: .95rem; font-weight: 750 }
+/* Relative outside sound in the demo, not a measurement. */
+.signal { float: right; width: 5.625rem; height: 1.5rem; color: var(--accent); transform: scaleY(var(--outside)) }
+#widget:has([value="transparency"]:checked) { --outside: 1 }
+#widget:has([value="adaptive"]:checked) { --outside: calc(.12 + var(--ambient, .58) * .7) }
+#widget:has([value="anc"]:checked) { --outside: .08 }
+#demo-note { margin-top: .35rem; text-align: center; font-size: .8rem }
+
 .modes { display: grid; grid-template-columns: 1fr 1.85fr 1.3fr 1fr; gap: .3rem; margin-top: .5rem; font-size: .8rem; font-weight: 600 }
 .modes label {
   display: grid;
@@ -110,7 +115,7 @@ label.row { cursor: pointer }
 }
 [role="switch"]:checked { background: var(--accent) }
 [role="switch"]:checked::after { background: var(--on-action); transform: translateX(18px) }
-.volume { margin-top: .4rem; border-top: 1px solid var(--edge); padding-top: .5rem }
+.volume { margin-top: .25rem; border-top: 1px solid var(--edge); padding-top: .25rem }
 output { min-width: 4ch; text-align: right }
 input[type="range"] {
   flex: 1;
@@ -125,16 +130,21 @@ input[type="range"] {
   .row:hover [role="switch"] { filter: brightness(1.12) }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .signal { transition: transform 320ms var(--ease-out) }
   [role="switch"]:not(:focus-visible)::after { transition: transform var(--ease) }
   [role="switch"]:not(:focus-visible) { transition: background-color var(--ease) }
 }
-@media (max-width: 27rem) {
+@container (max-width: 23rem) {
   #widget { padding: 1.1rem .9rem .5rem }
-  .modes { font-size: clamp(.75rem, 3.2vw, .8rem) }
+  .modes { font-size: clamp(.75rem, .5rem + 1.25cqi, .8rem) }
   .row { font-size: .875rem; gap: .5rem }
   .strength { gap: .4rem; font-size: .75rem }
 }
+@container (max-width: 19rem) {
+  .modes { grid-template-columns: repeat(2, 1fr) }
+}
 @media (forced-colors: active) {
+  #widget { border: 1px solid CanvasText }
   [role="switch"] { appearance: auto; width: 24px; height: 24px }
   [role="switch"]::after { display: none }
   .modes label:has(:checked)::after {
