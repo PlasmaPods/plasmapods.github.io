@@ -19,7 +19,7 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 - Set volume to zero, switch off Auto Pause, then reset. Confirm Adaptive, both switches and 62% volume return.
 - Play the silent recording, then close it with Escape. Open it again and click outside it. Check focus returns to Watch demo.
 - Check that the battery history chart and its legend fit on desktop and phone screens in both themes, including with JavaScript disabled.
-- Compare the model table with the [compatibility guide](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.8/docs/compatibility.md) and the controls in [models.rs](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.8/src/models.rs) for Beta 8.
+- Compare the model table with the [compatibility guide](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.9/docs/compatibility.md) and the controls in [models.rs](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.9/src/models.rs) for Beta 9.
 - Compare the copied commands with the [installer](https://github.com/Lucenx9/PlasmaPods#readme) and [local demo](https://github.com/Lucenx9/PlasmaPods/blob/main/CONTRIBUTING.md#run-the-widget-locally) instructions. Check that the copy icon changes to a check mark. Paste into a text editor. If the browser denies clipboard access, the site should select the text for manual copying.
 - Check that [robots.txt](https://plasmapods.github.io/robots.txt) points to the [sitemap](https://plasmapods.github.io/sitemap.xml). List each public page once using its canonical HTTPS URL. The demo, compatibility and install sections all share the home page.
 
