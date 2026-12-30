@@ -20,7 +20,7 @@ Help visitors try the controls, check the limits of experimental model support a
 
 ## Capabilities and Constraints
 
-The web preview simulates AirPods Pro 2. It never uses Bluetooth, changes system volume or saves device settings. No model has passed the full hardware checklist. The installer targets Linux x86-64 and KDE Plasma 6.3 or later.
+The web preview simulates AirPods Pro 2. It never uses Bluetooth, changes system volume or saves device settings. No model has passed the full hardware checklist. The installer targets x86-64 and ARM64 Linux with KDE Plasma 6.3 or later.
 
 ## Evidence on Hand
 
