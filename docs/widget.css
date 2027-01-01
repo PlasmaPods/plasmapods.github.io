@@ -59,7 +59,7 @@
 /* Relative outside sound in the demo, not a measurement. */
 .signal { float: right; width: 5.625rem; height: 1.5rem; color: var(--accent); transform: scaleY(var(--outside)) }
 #widget:has([value="transparency"]:checked) { --outside: 1 }
-#widget:has([value="adaptive"]:checked) { --outside: calc(.12 + var(--ambient, .58) * .7) }
+#widget:has([value="adaptive"]:checked) { --outside: calc(.82 - var(--reduction, .42) * .7) }
 #widget:has([value="anc"]:checked) { --outside: .08 }
 #demo-note { margin-top: .35rem; text-align: center; font-size: .8rem }
 
