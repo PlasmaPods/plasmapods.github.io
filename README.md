@@ -13,21 +13,21 @@ Open `docs/index.html` in a browser. The site uses static HTML, CSS and JavaScri
 - Select **Install PlasmaPods**. Use the arrow keys to switch between **Terminal** and **KDE Store**. Check both methods with JavaScript disabled.
 - Switch between the light and dark themes. Check that the wallpaper changes too. Reload the page. Select the system theme again. Change your system preference and check that the site follows it.
 - Enable reduced motion during a theme change. Check that the transition stops immediately and the next toggle has no animation.
-- Test on a phone-sized viewport and a desktop. Tab through the controls and use the arrow keys to change the listening mode and volume. Only Adaptive should show the ambient noise slider.
+- Test on a phone-sized viewport and a desktop. Tab through the controls and use the arrow keys to change the listening mode and volume. Only Adaptive should show the noise reduction slider.
 - Check the switch thumb against its track in both themes. Aim for at least 3:1 contrast in both states. In forced colors, check that the selected mode and keyboard focus have separate indicators.
-- Select each listening mode. The waveform next to Noise control should be tallest in Transparency and almost flat in ANC. In Adaptive it should follow the ambient noise slider. With reduced motion it should change without a transition.
+- Select each listening mode. The waveform next to Noise control should be tallest in Transparency and almost flat in ANC. In Adaptive it should be taller on the left (more noise) and shorter on the right (less noise). With reduced motion it should change without a transition.
 - Set volume to zero, switch off Auto Pause, then reset. Confirm Adaptive, both switches and 62% volume return.
 - Play the silent recording, then close it with Escape. Open it again and click outside it. Check focus returns to Watch demo.
 - Check that the battery history chart and its legend fit on desktop and phone screens in both themes, including with JavaScript disabled.
-- Compare the model table with the [compatibility guide](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.9/docs/compatibility.md) and the controls in [models.rs](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.9/src/models.rs) for Beta 9.
+- Compare the model table with the [compatibility guide](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.10/docs/compatibility.md) and the controls in [models.rs](https://github.com/Lucenx9/PlasmaPods/blob/v0.1.0-beta.10/src/models.rs) for Beta 10.
 - Compare the copied commands with the [installer](https://github.com/Lucenx9/PlasmaPods#readme) and [local demo](https://github.com/Lucenx9/PlasmaPods/blob/main/CONTRIBUTING.md#run-the-widget-locally) instructions. Check that the copy icon changes to a check mark. Paste into a text editor. If the browser denies clipboard access, the site should select the text for manual copying.
 - Check that [robots.txt](https://plasmapods.github.io/robots.txt) points to the [sitemap](https://plasmapods.github.io/sitemap.xml). List each public page once using its canonical HTTPS URL. The demo, compatibility and install sections all share the home page.
 
 ## Credits
 
-The site uses the [GNU Affero General Public License v3](LICENSE). The Coppia mark, widget illustrations and control icons come from [PlasmaPods at c553e6c](https://github.com/Lucenx9/PlasmaPods/tree/c553e6c3784699f4b115c76782e2af10484f866a), copyright 2026 Lucenx9. The [silent recording](docs/assets/widget.mp4) shows the [PlasmaPods 0.1.0 Beta 6 panel](https://github.com/Lucenx9/PlasmaPods/tree/v0.1.0-beta.6) running in demo mode with simulated AirPods Pro 2. The [settings screenshot](docs/assets/settings.webp) and the other model illustrations come from the same release.
+The site uses the [GNU Affero General Public License v3](LICENSE). The Coppia mark, widget illustrations and control icons come from [PlasmaPods at c553e6c](https://github.com/Lucenx9/PlasmaPods/tree/c553e6c3784699f4b115c76782e2af10484f866a), copyright 2026 Lucenx9. The [silent recording](docs/assets/widget.mp4) shows the [PlasmaPods 0.1.0 Beta 6 panel](https://github.com/Lucenx9/PlasmaPods/tree/v0.1.0-beta.6) running in demo mode with simulated AirPods Pro 2. The other model illustrations come from the same release.
 
-The [battery history chart](docs/assets/battery-history.webp) is a crop of the [Beta 8 screenshot](https://github.com/Lucenx9/PlasmaPods/blob/a70369587d1ca821ccfa7e9bacc494bee7760a88/docs/images/battery-history.png) with simulated AirPods Pro 2 readings.
+The [settings screenshot](docs/assets/settings.webp) and [battery history chart](docs/assets/battery-history.webp) show [Beta 10](https://github.com/Lucenx9/PlasmaPods/tree/v0.1.0-beta.10) with simulated AirPods Pro 2 readings.
 
 The [light](docs/assets/mountain.webp) and [dark](docs/assets/mountain-dark.webp) wallpapers are [Mountain by Andy Betts](https://github.com/KDE/plasma-workspace-wallpapers/tree/238a87eb7f705848aa59e5723158fcd90c5271e6/Mountain) from KDE. We converted both to 1920 × 1080 WebP and blend the sky into the page background. The wallpapers and their use in the [social preview](docs/assets/social-preview.png) remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

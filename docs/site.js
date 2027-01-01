@@ -46,21 +46,21 @@ function showVolume() {
   level.value = volume.value + '%';
 }
 
-const ambient = demo.querySelector('.strength input');
+const reduction = demo.querySelector('.strength input');
 
-function showAmbient() {
-  demo.style.setProperty('--ambient', ambient.value / 100);
+function showReduction() {
+  demo.style.setProperty('--reduction', reduction.value / 100);
 }
 
 level.hidden = false;
-ambient.addEventListener('input', showAmbient);
-window.addEventListener('pageshow', showAmbient);
+reduction.addEventListener('input', showReduction);
+window.addEventListener('pageshow', showReduction);
 volume.addEventListener('input', showVolume);
 window.addEventListener('pageshow', showVolume);
 demo.addEventListener('reset', () => {
   announce('Demo reset');
   // The controls return to their defaults after this event.
-  setTimeout(showAmbient);
+  setTimeout(showReduction);
 });
 
 const recording = document.querySelector('dialog');
